@@ -51,12 +51,19 @@ The team has not chosen a stack. Compare two or three realistic options against 
 requirements, the team's skills, running cost and how well they let two developers
 work in parallel. Recommend one. Ask the developers about skills; do not assume.
 
-### Step 3: Write the Assessment
+### Step 3: Outline Main Components and Shared Data
+
+This workflow has no separate design stage, so agree the outline here. Keep it to
+one page. List each main component and what it is responsible for, the data more
+than one component uses and which component owns it, and how components talk to
+each other. Slicing relies on this to keep the two developers' work apart.
+
+### Step 4: Write the Assessment
 
 Write `product-squad-feasibility.md` using its template. Name the developer who led it, so that the
 other developer can approve it.
 
-### Step 4: Present Completion and Request Approval
+### Step 5: Present Completion and Request Approval
 
 Hand completion to stage-protocol.md via
 `{{INVOKE}} engine orchestrate report --stage product-squad-feasibility --result <outcome>`.

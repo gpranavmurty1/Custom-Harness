@@ -1,7 +1,7 @@
 # product-squad
 
 An AI-DLC plugin for a remote squad: one product owner, one designer and two
-developers. Version 0.1.0 is a draft. It validates and installs
+developers. Version 0.2.0 is a draft. It validates and installs
 cleanly on AI-DLC 2.12.0, but no full workflow has been run with it yet.
 
 | Scope | Use it for |
@@ -17,7 +17,6 @@ cleanly on AI-DLC 2.12.0, but no full workflow has been run with it yet.
 | Requirements | Plugin | Product owner |
 | Technical feasibility | Plugin | Developer who did not lead it |
 | Wireframes | Plugin | Product owner |
-| Domain design | Stock | Other developer |
 | Units generation (slices) | Stock | Product owner and a developer |
 | Delivery planning | Stock | Product owner |
 | Task cards | Plugin | Product owner |

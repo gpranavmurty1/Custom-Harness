@@ -34,7 +34,7 @@ An author counts as approving their own work only for rows marked *.
 | Brief | All four * |
 | Requirements, first version | Product owner * |
 | Requirements, later changes | Product owner * and a developer * |
-| Feasibility, solution design, combined test | The other developer |
+| Feasibility, combined test | The other developer |
 | Wireframes | Product owner * and designer * |
 | Slices | Product owner * and a developer * |
 | Delivery plan, task cards | Product owner * |

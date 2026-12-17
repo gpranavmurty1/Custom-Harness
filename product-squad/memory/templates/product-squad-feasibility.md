@@ -8,6 +8,8 @@
 
 ## Recommended Stack
 
+## Main Components and Shared Data
+
 ## Risks and Unknowns
 
 ## Assessment Lead

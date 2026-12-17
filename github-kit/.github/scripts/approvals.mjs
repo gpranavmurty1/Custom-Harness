@@ -41,7 +41,6 @@ export function requirements({ author, files, labels, squad }) {
     else if (is("/product-squad-release-notes.md")) developer();
     else if (
       is("/product-squad-feasibility.md") ||
-      is("/domain-design/components.md") ||
       is("/build-and-test-summary.md")
     ) otherDeveloper();
   }

@@ -40,9 +40,10 @@ MANDATORY: Follow stage-protocol.md for approval gates, question format, and com
 
 ### Step 1: Derive Requirements
 
-Read `product-squad-brief`. Break it into functional requirements (`FR-001`, `FR-002`, ...)
-and non-functional requirements (`NFR-001`, ...). IDs are permanent: never reuse
-or renumber one.
+Read `product-squad-brief`. Break it into functional requirements (`FR1`, `FR2`, ...)
+and non-functional requirements (`NFR1`, ...). IDs are permanent: never reuse
+or renumber one. Keep this exact form, with no hyphen or leading zeros, because
+AI-DLC's traceability check only recognizes it.
 
 ### Step 2: Make Each One Testable
 

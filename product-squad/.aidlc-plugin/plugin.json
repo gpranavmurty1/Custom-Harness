@@ -1,6 +1,6 @@
 {
   "name": "product-squad",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Delivery workflow for a four-person remote product squad: product owner, designer and two developers building slices in parallel.",
   "author": {
     "name": "Product Squad"

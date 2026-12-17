@@ -20,7 +20,7 @@ collaborators: on
 # product-squad-feature scope
 
 The squad's main path. Define (brief, requirements, feasibility, wireframes),
-plan (solution design, slices, delivery plan, task cards), build each slice in
+plan (slices, delivery plan, task cards), build each slice in
 parallel, then test together and release.
 
 Guard Policy is strict because an approved input that changes must be approved
