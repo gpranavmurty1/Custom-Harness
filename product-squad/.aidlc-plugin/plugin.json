@@ -1,0 +1,22 @@
+{
+  "name": "product-squad",
+  "version": "0.1.0",
+  "description": "Delivery workflow for a four-person remote product squad: product owner, designer and two developers building slices in parallel.",
+  "author": {
+    "name": "Product Squad"
+  },
+  "dependencies": [
+    "core"
+  ],
+  "aidlc": {
+    "rulesLevel": "team",
+    "contributes": {
+      "stages": "stages/",
+      "overlays": "contributions/",
+      "scopes": "scopes/",
+      "sensors": "sensors/",
+      "tools": "tools/",
+      "memory": "memory/"
+    }
+  }
+}

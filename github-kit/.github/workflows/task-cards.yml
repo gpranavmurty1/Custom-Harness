@@ -1,0 +1,21 @@
+name: Task cards to issues
+on:
+  push:
+    branches: [main]
+    paths: ["aidlc/**/product-squad-task-cards.md"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: task-cards
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/task-cards.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

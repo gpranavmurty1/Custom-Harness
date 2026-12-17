@@ -1,0 +1,24 @@
+name: Squad approvals
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review, labeled, unlabeled]
+  pull_request_review:
+    types: [submitted, dismissed]
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+concurrency:
+  group: squad-approvals-${{ github.event.pull_request.number }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      # Use the rules already on the target branch, not the copy in the PR.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.ref }}
+          persist-credentials: false
+      - run: node .github/scripts/approvals.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
