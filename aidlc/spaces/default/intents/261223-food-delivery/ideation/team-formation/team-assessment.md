@@ -84,9 +84,15 @@ Units, bolts, milestones and pull requests are explained in the ways of working 
 | Intent Capture | Product owner | Approved | **Waiting** | Not passed under this rule |
 | Feasibility | Product owner | Approved | **Waiting** | Not passed under this rule |
 | Scope Definition | Product owner | Approved | **Waiting** | Not passed under this rule |
-| Team Formation | Product owner | Changes requested twice, now revised | **Waiting** | Not passed |
+| Team Formation | Product owner | Approved to continue, by exception | **Waiting** | Not passed under this rule |
+| Rough Mockups | Product owner | Approved | **Waiting** | Not passed under this rule |
+| Approval & Handoff | Product owner | Approved | **Waiting** | Not passed under this rule |
 
 The first three steps were finished before this rule was set. Under the rule, Rough Mockups does not start until the lead developer has approved all four.
+
+**Exception, 23 December 2026:** the product owner chose to start Rough Mockups without the lead developer's approval. This applies once, to Rough Mockups only. The lead developer still needs to approve all four steps, and may ask for changes that affect the mockups.
+
+**Second exception, 23 December 2026:** the product owner approved Rough Mockups and chose to start Approval & Handoff without the lead developer's approval. This applies once, to Approval & Handoff only. The lead developer still needs to approve all five steps, and may ask for changes.
 
 ## After Launch
 

@@ -9,6 +9,7 @@
 
 ## Deviations
 <!-- example: 2026-05-29T10:14:32Z — skipped the optional caching layer the stage prose suggested; the dataset is small enough that it adds risk -->
+- 2026-12-23T02:41:24Z — The product owner made a one-time exception to the cross-approval rule to start Rough Mockups; no lead developer approval exists for the four finished steps (pull request 1 had no reviews when checked).
 - 2026-12-23T02:41:24Z — The team exceeds the solo or small-team case for skipping this stage, so it ran in full; skills were recorded by role because individuals were not asked about.
 
 ## Tradeoffs
