@@ -6386,3 +6386,1016 @@
 **Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
 
 ---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T07:41:16Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a1f2ec04736b6a733
+**Message**: The lead developer has approved all six steps
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T07:43:05Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: typed
+**Message Id**: 648b7f3e
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T07:43:59Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a119c6304ff53877c
+**Message**: Build it
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:05:13Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: typed
+**Message Id**: e861ae5c
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T08:09:15Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a0be08fcd7d6d5463
+**Message**: Open the PR
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:17:00Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: typed
+**Message Id**: 983d7533
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T08:17:30Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: aeae69e03d9c11aa3
+**Message**: Watch the metrics pull request for review comments
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:18:08Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: typed
+**Message Id**: 79ab4307
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T08:18:32Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a707c4685ff65b6bd
+**Message**: Create and test it
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:18:49Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: typed
+**Message Id**: 7a2041c7
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T08:20:04Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: addcfd07110872b66
+**Message**: Make an exception and start Reverse Engineering
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:20:59Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: typed
+**Message Id**: 2a700ccb
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:24:49Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: picker
+**Picked**: ["Make an exception. But I'm building something entirely new. Why is reverse engineering needed here?"]
+**Message Id**: 2e7f052d
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:24:50Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Delivery lead] The next step is Reverse Engineering, which studies the code already in this repository. The lead developer has not approved the six finished steps on the pull request (no reviews or comments), and your rule and condition 1 of the go decision both say to wait for that. How do you want to proceed?
+**Reply**: Make an exception. But I'm building something entirely new. Why is reverse engineering needed here?
+**Options**: ["Wait for approval","They have approved","Make an exception"]
+
+---
+
+## Workspace Reclassified
+**Timestamp**: 2026-12-23T08:25:07Z
+**Event**: WORKSPACE_RECLASSIFIED
+**Old Project Type**: Brownfield (workspace scan)
+**New Project Type**: Greenfield (you)
+**Person Reply**: Make an exception. But I'm building something entirely new. Why is reverse engineering needed here?
+**Message Id**: 2e7f052d
+**Scanned As**: Brownfield
+**Languages**: JavaScript, TypeScript
+**Frameworks**: Unknown
+**Build System**: Unknown
+**Nested Root**: github-kit, product-squad/tools
+**Reverse Engineering**: skipped
+
+---
+
+## Stage Skip
+**Timestamp**: 2026-12-23T08:25:14Z
+**Event**: STAGE_SKIPPED
+**Stage**: reverse-engineering
+**Reason**: New project: the person said they are building something entirely new. The existing code is only the AI-DLC plugin and GitHub kits, not the app.
+**Skip Kind**: conditional-runtime
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-23T08:25:14Z
+**Event**: STAGE_STARTED
+**Stage**: practices-discovery
+**Agent**: aidlc-pipeline-deploy-agent
+**Answer Mode**: guide (reused from intent-capture)
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:26:25Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: picker
+**Picked**: ["They have approved"]
+**Message Id**: 7adfbcb5
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:26:26Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Delivery lead] Reverse Engineering is skipped because this is a new project. Your exception was for that step, so it does not carry over. The next step is Practices Discovery: how the team handles branches, testing, code style and releases. The lead developer still has not approved the six finished steps. Should I start it?
+**Reply**: They have approved
+**Options**: ["Make an exception","Wait for approval","They have approved"]
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T08:26:37Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a446ecbb4185223ab
+**Message**: I'll ask them to comment on the PR
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:27:15Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: typed
+**Message Id**: 585e0d34
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-23T08:27:22Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/ideation/team-formation/team-assessment.md
+**Context**: ideation > team-formation > team-assessment.md
+**Summary Authorization Id**: 9226544f9ef22436158da68be141e5d030c5fe0e1629e83f6735428832266352
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:27:28Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: picker
+**Picked**: ["Make an exception"]
+**Message Id**: 2f0d9d02
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/ideation/approval-handoff/approval-handoff-questions.md","entries":{"Q1":"f1ebdeab80ae9e3b","Q2":"824d4bc44ba4f2d3","Q3":"4c75c87e0c9ac91f","Q4":"5519e74b5ca52af8","Q5":"deccee8f24032948","Q6":"d890a14c196ac9a0","Consolidated Summary Confirmation":"c0fd15716e539eb9"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:27:28Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Delivery lead] The lead developer approved the six steps verbally, but your rule asks for approval in writing, so I can't mark the gates as passed yet. How do you want to handle Practices Discovery, the next step?
+**Reply**: Make an exception
+**Options**: ["Wait for it in writing","Make an exception"]
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-23T08:27:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/ideation/team-formation/team-assessment.md
+**Context**: ideation > team-formation > team-assessment.md
+**Summary Authorization Id**: 9226544f9ef22436158da68be141e5d030c5fe0e1629e83f6735428832266352
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-23T08:28:03Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-pipeline-deploy-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-23T08:28:10Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-questions.md
+**Context**: inception > practices-discovery > practices-discovery-questions.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-23T08:28:59Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md
+**Context**: inception > practices-discovery > team-practices.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-23T08:29:01Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/discovered-rules.md
+**Context**: inception > practices-discovery > discovered-rules.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-23T08:29:17Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/evidence.md
+**Context**: inception > practices-discovery > evidence.md
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-23T08:29:18Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-timestamp.md
+**Context**: inception > practices-discovery > practices-discovery-timestamp.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T08:29:27Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-pipeline-deploy-agent
+**Agent ID**: a55edc970e7faada8
+**Message**: ## Subagent Summary: Practices Discovery (Step 2, Lead Draft)\n\n### Produced\nAll in `<project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-disco
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-23T08:29:28Z
+**Event**: HOST_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-23T08:29:32Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-questions.md
+**Context**: inception > practices-discovery > practices-discovery-questions.md
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-23T08:29:33Z
+**Event**: DECISION_RECORDED
+**Stage**: practices-discovery
+**Decision**: Q1, Q2, Q3, Q4
+**Options**: Answer each question from its listed options,Other (please specify)
+**Question Id**: f8ac9856
+**Question Type**: stage-question
+**Question Chat**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question Shows**: sha256:0211b2f244b0e8015c6dd22188f9534ade2fe47b086936a157a7ca8cc36daee8
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:31:16Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: picker
+**Picked**: ["Small branches (Recommended)","Another developer (Recommended)","Yes (Recommended)","After each part (Recommended)"]
+**Message Id**: fdd4a60f
+**Open Questions**: f8ac9856
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-questions.md","entries":{"Q1":"5a0f7e239296cb86","Q2":"6033d99b00f7f510","Q3":"910e10b692ddf056","Q4":"c5c99b4340f3723d","Q5":"fb9a0ebfa10479ae","Q6":"327b39431424d936","Q7":"8288ed7dbca4a55a","Q8":"2379e7550965ad07"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:31:16Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Release engineer] How should developers' work reach the main copy of the code?
+**Reply**: Small branches (Recommended)
+**Options**: ["Small branches (Recommended)","One per large feature","Develop, then main","Not yet defined"]
+**Recommended**: ["Small branches"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:31:16Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Release engineer] Who must approve a pull request written by the lead developer? Your saved rule says the product owner approves what the lead developer produces, but the ways of working guide suggests you approve finished pieces of work instead of each pull request.
+**Reply**: Another developer (Recommended)
+**Options**: ["Another developer (Recommended)","Developer and you","Only you","Not yet defined"]
+**Recommended**: ["Another developer"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:31:16Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Release engineer] Build a thin end-to-end slice first? A walking skeleton is a minimal version that runs the whole way through, built first to prove the pieces connect before the real features go in.
+**Reply**: Yes (Recommended)
+**Options**: ["Yes (Recommended)","No","Not yet defined"]
+**Recommended**: ["Yes"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:31:16Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Release engineer] When should developers write automated tests?
+**Reply**: After each part (Recommended)
+**Options**: ["After each part (Recommended)","Before each part","Scenarios first","Not yet defined"]
+**Recommended**: ["After each part"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-23T08:31:19Z
+**Event**: QUESTION_ANSWERED
+**Stage**: practices-discovery
+**Details**: Q1: Small, short-lived branches; Q2: Another developer only, product owner approves finished pieces of work; Q3: Yes; Q4: Straight after building each part
+**Person Reply**: They have approved\nIt was verbal\nMake an exception\nSmall branches (Recommended)\nAnother developer (Recommended)\nYes (Recommended)\nAfter each part (Recommended)
+**Message Id**: fdd4a60f
+**Message Ids**: 7adfbcb5,585e0d34,2f0d9d02,fdd4a60f
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-23T08:31:20Z
+**Event**: DECISION_RECORDED
+**Stage**: practices-discovery
+**Decision**: Q5, Q6, Q7, Q8
+**Options**: Answer each question from its listed options,Other (please specify)
+**Question Id**: 15a8d2e2
+**Question Type**: stage-question
+**Question Chat**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question Shows**: sha256:58cb48c86c69a767ea4277dbe5c5366272de6fb531ad68f4dd4ae8a9ca98c059
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:31:52Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: picker
+**Picked**: ["Tests and 80% (Recommended)","Staging, both approve (Recommended)","Tools, and block (Recommended)","Yes, and block (Recommended)"]
+**Message Id**: 7acf1f2f
+**Open Questions**: f8ac9856, 15a8d2e2
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-questions.md","entries":{"Q1":"5a0f7e239296cb86","Q2":"6033d99b00f7f510","Q3":"910e10b692ddf056","Q4":"c5c99b4340f3723d","Q5":"fb9a0ebfa10479ae","Q6":"327b39431424d936","Q7":"8288ed7dbca4a55a","Q8":"2379e7550965ad07"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:31:53Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Release engineer] What must pass before a change can join main? Coverage is the share of the code that the automated tests run.
+**Reply**: Tests and 80% (Recommended)
+**Options**: ["Tests and 80% (Recommended)","Tests only","A different target","Not yet defined"]
+**Recommended**: ["Tests and 80%"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:31:53Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Release engineer] How should new versions reach customers? A staging site is a private copy used for checking. It may add to the running cost, which has a limit of about ₹1,000 a month.
+**Reply**: Staging, both approve (Recommended)
+**Options**: ["Staging, both approve (Recommended)","Staging, one approves","Straight to live","Not yet defined"]
+**Recommended**: ["Staging, both approve"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:31:53Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Release engineer] How should code style be kept consistent?
+**Reply**: Tools, and block (Recommended)
+**Options**: ["Tools, and block (Recommended)","Tools, warn only","Reviewers check","Not yet defined"]
+**Recommended**: ["Tools, and block"]
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:31:53Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Release engineer] Should automatic security checks run on every pull request? They look for leaked passwords and for outside software with known weaknesses.
+**Reply**: Yes, and block (Recommended)
+**Options**: ["Yes, and block (Recommended)","Yes, warn only","Not in version 1","Not yet defined"]
+**Recommended**: ["Yes, and block"]
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-23T08:31:57Z
+**Event**: QUESTION_ANSWERED
+**Stage**: practices-discovery
+**Details**: Q5: All tests pass and at least 80% coverage; Q6: Staging automatically, both approve going live; Q7: Tools check and block; Q8: Yes, a serious finding blocks
+**Person Reply**: Tests and 80% (Recommended)\nStaging, both approve (Recommended)\nTools, and block (Recommended)\nYes, and block (Recommended)
+**Message Id**: 7acf1f2f
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-23T08:32:02Z
+**Event**: DECISION_RECORDED
+**Stage**: practices-discovery
+**Decision**: Does this all look correct before I generate the artifact?
+**Options**: Looks correct,Request changes
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-questions.md
+**Question Id**: 6d7c52ff
+**Question Type**: summary-confirmation
+**Question Chat**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question Shows**: sha256:62aeb65882c9657192d00f59130e355c8b9f501bec962f98f7bc6fc719f6d341
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:33:00Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: picker
+**Picked**: ["Looks correct"]
+**Message Id**: 47de166c
+**Open Questions**: f8ac9856, 15a8d2e2, 6d7c52ff
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-questions.md","entries":{"Q1":"5a0f7e239296cb86","Q2":"6033d99b00f7f510","Q3":"910e10b692ddf056","Q4":"c5c99b4340f3723d","Q5":"fb9a0ebfa10479ae","Q6":"327b39431424d936","Q7":"8288ed7dbca4a55a","Q8":"2379e7550965ad07","Consolidated Summary Confirmation":"6316312f2e38f4d8"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:33:01Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: Does this all look correct before I generate the artifact? Small branches; another developer approves the lead developer's pull requests and you approve finished work; thin slice first; tests after each part; 80% coverage; staging, then both approve going live; style and security checks block; app code in its own folder and about ₹1,000 a month saved as firm rules.
+**Reply**: Looks correct
+**Options**: ["Looks correct","Request changes"]
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-23T08:33:03Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-questions.md
+**Context**: inception > practices-discovery > practices-discovery-questions.md
+
+---
+
+## Summary Confirmation Recorded
+**Timestamp**: 2026-12-23T08:33:05Z
+**Event**: SUMMARY_CONFIRMATION_RECORDED
+**Stage**: practices-discovery
+**Details**: Looks correct
+**Checkpoint**: Consolidated Summary Confirmation
+**Questions File**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-questions.md
+**Questions SHA-256**: ca78c5335ebdc9f806f7cda088d6576fc743285da8e997ee921229b413619f9f
+**Hash Scope**: confirmed-content-v2
+**Message Id**: 47de166c
+**Person Reply**: Looks correct
+**Summary Authorization Id**: 8f123016dee262149eb24e7519a870f6287b87b12e6bd7d9eba427f8014f55d1
+**Git Name**: Pranav Murty
+
+---
+
+## Subagent Dispatched
+**Timestamp**: 2026-12-23T08:33:22Z
+**Event**: SUBAGENT_DISPATCHED
+**Agent Type**: aidlc-pipeline-deploy-agent
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-23T08:33:58Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md
+**Context**: inception > practices-discovery > team-practices.md
+**Summary Authorization Id**: 8f123016dee262149eb24e7519a870f6287b87b12e6bd7d9eba427f8014f55d1
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-23T08:34:00Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/discovered-rules.md
+**Context**: inception > practices-discovery > discovered-rules.md
+**Summary Authorization Id**: 8f123016dee262149eb24e7519a870f6287b87b12e6bd7d9eba427f8014f55d1
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-23T08:34:13Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/evidence.md
+**Context**: inception > practices-discovery > evidence.md
+**Summary Authorization Id**: 8f123016dee262149eb24e7519a870f6287b87b12e6bd7d9eba427f8014f55d1
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-23T08:34:16Z
+**Event**: ARTIFACT_CREATED
+**Tool**: Write
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-timestamp.md
+**Context**: inception > practices-discovery > practices-discovery-timestamp.md
+**Summary Authorization Id**: 8f123016dee262149eb24e7519a870f6287b87b12e6bd7d9eba427f8014f55d1
+
+---
+
+## Guard Stood Aside
+**Timestamp**: 2026-12-23T08:34:19Z
+**Event**: GUARD_STOOD_ASIDE
+**Guard**: state-transition
+**Authority**: instruction
+**Grant**: none
+**Actor**: subagent
+**Tool**: Bash
+**Details**: aidlc engine state practices-event
+
+---
+
+## Practices Discovered
+**Timestamp**: 2026-12-23T08:34:19Z
+**Event**: PRACTICES_DISCOVERED
+**Sources Scanned**: org.md, project.md, team-assessment.md, mob-composition.md, constraint-register.md, initiative-brief.md, decision-log.md, practices-discovery-questions.md
+**Drafts**: team-practices.md, discovered-rules.md
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T08:34:29Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: aidlc-pipeline-deploy-agent
+**Agent ID**: aef8b3462b64dd9db
+**Message**: Lead integration for Practices Discovery is finished. All four files match the confirmed answers, and `PRACTICES_DISCOVERED` was emitted (the command returned `{"emitted":"PRACTICES_DISCOVERED","field
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-23T08:34:31Z
+**Event**: HOST_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: host
+**Reason**: claude agent message
+**Source**: template
+
+---
+
+## Host Turn
+**Timestamp**: 2026-12-23T08:34:34Z
+**Event**: HOST_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: host
+**Reason**: claude task notification
+**Source**: template
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-23T08:34:39Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/memory.md
+**Context**: inception > practices-discovery > memory.md
+**Summary Authorization Id**: 8f123016dee262149eb24e7519a870f6287b87b12e6bd7d9eba427f8014f55d1
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-23T08:34:40Z
+**Event**: SENSOR_FIRED
+**Fire id**: ecd14628
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-23T08:34:40Z
+**Event**: SENSOR_PASSED
+**Fire id**: ecd14628
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md
+**Duration ms**: 69
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-23T08:34:40Z
+**Event**: SENSOR_FIRED
+**Fire id**: 31ddce83
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/discovered-rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-23T08:34:40Z
+**Event**: SENSOR_PASSED
+**Fire id**: 31ddce83
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/discovered-rules.md
+**Duration ms**: 71
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-23T08:34:40Z
+**Event**: SENSOR_FIRED
+**Fire id**: 69531d42
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/evidence.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-23T08:34:40Z
+**Event**: SENSOR_PASSED
+**Fire id**: 69531d42
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/evidence.md
+**Duration ms**: 64
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-23T08:34:40Z
+**Event**: SENSOR_FIRED
+**Fire id**: 401c0d71
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-timestamp.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: 401c0d71
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-timestamp.md
+**Duration ms**: 63
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: 2dcaf481
+**Sensor ID**: upstream-coverage
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: 2dcaf481
+**Sensor ID**: upstream-coverage
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md
+**Duration ms**: 63
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: 023dd005
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: 023dd005
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md
+**Duration ms**: 63
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: fdabba31
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/discovered-rules.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: fdabba31
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/discovered-rules.md
+**Duration ms**: 63
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: 202fb6be
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/evidence.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: 202fb6be
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/evidence.md
+**Duration ms**: 63
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: 4079e521
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-timestamp.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: 4079e521
+**Sensor ID**: required-sections
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-timestamp.md
+**Duration ms**: 70
+
+---
+
+## Sensor Fired
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_FIRED
+**Fire id**: 2cdc67cf
+**Sensor ID**: upstream-coverage
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md
+
+---
+
+## Sensor Passed
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: SENSOR_PASSED
+**Fire id**: 2cdc67cf
+**Sensor ID**: upstream-coverage
+**Stage slug**: practices-discovery
+**Output path**: aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md
+**Duration ms**: 68
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-23T08:34:41Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: practices-discovery
+**Next Stage**: requirements-analysis
+**Brief Digest**: none
+**Sensor State**: required-sections@aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md=passed; required-sections@aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/discovered-rules.md=passed; required-sections@aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/evidence.md=passed; required-sections@aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-timestamp.md=passed; upstream-coverage@aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/team-practices.md=passed
+**Open Decisions**: 0
+**Question Id**: 4a2a4460
+**Question Type**: gate
+**Question Chat**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question Shows**: sha256:b54540ecfa30eca01d990339c1a39f516a8e235106eea183f842dd7de8838f83
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T08:37:50Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: picker
+**Picked**: ["Approve"]
+**Message Id**: 7b905310
+**Open Questions**: f8ac9856, 15a8d2e2, 4a2a4460
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-questions.md","entries":{"Q1":"5a0f7e239296cb86","Q2":"6033d99b00f7f510","Q3":"910e10b692ddf056","Q4":"c5c99b4340f3723d","Q5":"fb9a0ebfa10479ae","Q6":"327b39431424d936","Q7":"8288ed7dbca4a55a","Q8":"2379e7550965ad07","Consolidated Summary Confirmation":"6316312f2e38f4d8"}}
+
+---
+
+## Question Replied
+**Timestamp**: 2026-12-23T08:37:50Z
+**Event**: QUESTION_REPLIED
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Question**: [Release engineer] Practices Discovery complete. How would you like to proceed? Approving saves the practices and the two rules. The lead developer's written approval is still needed before the next step starts.
+**Reply**: Approve
+**Options**: ["Approve","Request Changes"]
+
+---
+
+## Practices Affirmed
+**Timestamp**: 2026-12-23T08:37:56Z
+**Event**: PRACTICES_AFFIRMED
+**Affirming User**: Product owner
+**Sections Written**: Way of Working, Walking Skeleton, Testing Posture, Deployment, Code Style
+**Mandated Rules Appended**: 2
+**Forbidden Rules Appended**: 0
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-23T08:37:57Z
+**Event**: GATE_APPROVED
+**Stage**: practices-discovery
+**User Input**: Approve
+**Person Reply**: Approve
+**Message Id**: 7b905310
+**Brief Digest**: none
+**Git Name**: Pranav Murty
+
+---
+
+## Stage Completion
+**Timestamp**: 2026-12-23T08:37:57Z
+**Event**: STAGE_COMPLETED
+**Stage**: practices-discovery
+**Validation Basis**: {"graphContract":"sha256:886af627a0fea6d271a662e4a54b4c5993ecee715d6144d46d4a58c2bc3d19bb","inputs":[],"outputs":[{"artifact":"discovered-rules","contentHash":"sha256:45a82fb6e2c5b44e046e63d87be2e0eca1b6720045ecf4091138e67a2d1d4221","instanceCount":1,"presentCount":1,"producer":"practices-discovery","required":true,"structureHash":"sha256:08c0407623fc1f81dd86cb6d8da25017754fe2818abf0ce4a1aba630efd6e810"},{"artifact":"evidence","contentHash":"sha256:4c5179acd12ab99afca59d3fd6d5a57ba3c84840d43b592ee21c5937f03703f8","instanceCount":1,"presentCount":1,"producer":"practices-discovery","required":true,"structureHash":"sha256:1696883e8604833e152bc3388e9d37513b3b0752f5b0eb32daa40d4d8a7c30df"},{"artifact":"practices-discovery-timestamp","contentHash":"sha256:04980c44d82e0bc2844c4e05f114e15ed30a1de9af81901f22cb8fdaf1ad0f6d","instanceCount":1,"presentCount":1,"producer":"practices-discovery","required":true,"structureHash":"sha256:a7c20e7a53e544833b9c0b156db1eaaed2904f6f909f0dc72b8ee93e7a665bde"},{"artifact":"team-practices","contentHash":"sha256:2abbd5790f1a55217ee6b691a2b3371fdd2b0339ea3095471ce6d3f49c358957","instanceCount":1,"presentCount":1,"producer":"practices-discovery","required":true,"structureHash":"sha256:4ebe6c377bfd89cb6182d647c09a649301c3e978634b4d8dfc7dec9c340c8367"}],"projectType":"greenfield","schema":3}
+**Details**: Stage Practices Discovery approved by gate
+**Tokens In**: 68
+**Tokens Out**: 33727
+**Cache Read**: 7077263
+**Cache Write**: 304105
+**Cost USD**: null
+**By Model**: claude-opus-5-6=null
+**Tokens By Model**: claude-opus-5-6=68/33.7k/7.1M/304.1k
+**Tokens By Agent**: main=44/16.8k/5.9M/51.3k; aidlc-pipeline-deploy-agent=24/17k/1.1M/252.8k
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-23T08:37:57Z
+**Event**: STAGE_STARTED
+**Stage**: requirements-analysis
+**Agent**: aidlc-product-agent
+**Answer Mode**: guide (reused from intent-capture)
+
+---
+
+## Artifact Updated
+**Timestamp**: 2026-12-23T08:37:57Z
+**Event**: ARTIFACT_UPDATED
+**Tool**: Edit
+**File**: <project-dir>/aidlc/spaces/default/intents/261223-food-delivery/ideation/team-formation/team-assessment.md
+**Context**: ideation > team-formation > team-assessment.md
+**Summary Authorization Id**: 9226544f9ef22436158da68be141e5d030c5fe0e1629e83f6735428832266352
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T08:38:11Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a386f0d696cc88ef6
+**Message**: Add them
+
+---
+
+## Session Compacted
+**Timestamp**: 2026-12-23T09:32:02Z
+**Event**: SESSION_COMPACTED
+**Current Stage**: requirements-analysis
+**State Validity**: valid
+
+---
+
+## Subagent Completed
+**Timestamp**: 2026-12-23T09:32:49Z
+**Event**: SUBAGENT_COMPLETED
+**Agent Type**: unknown
+**Agent ID**: a4d535c7b53a62d71
+**Message**: <summary>\n1. Primary Request and Intent:\n   - "Install AWS AI DLC" → "Set it up here" → `/aidlc-feature` for a food delivery app: "I want to build a food delivery app that lets people browse menu item
+
+---
+
+## Human Turn
+**Timestamp**: 2026-12-23T09:45:10Z
+**Event**: HUMAN_TURN
+**Session**: b10ddbdd-abe9-4339-b8f5-f804558b1203
+**Origin**: person
+**Source**: typed
+**Message Id**: 1f63480a
+**Questions Digest**: {"file":"aidlc/spaces/default/intents/261223-food-delivery/inception/practices-discovery/practices-discovery-questions.md","entries":{"Q1":"5a0f7e239296cb86","Q2":"6033d99b00f7f510","Q3":"910e10b692ddf056","Q4":"c5c99b4340f3723d","Q5":"fb9a0ebfa10479ae","Q6":"327b39431424d936","Q7":"8288ed7dbca4a55a","Q8":"2379e7550965ad07","Consolidated Summary Confirmation":"6316312f2e38f4d8"}}
+
+---

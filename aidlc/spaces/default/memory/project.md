@@ -64,6 +64,10 @@
 <!-- Format: - ALWAYS [behavior] (affirmed [date]) -->
 <!-- Example: - ALWAYS use Result<T,E> for fallible operations in service layer (affirmed 2026-05-17) -->
 
+- ALWAYS keep the food delivery app's code in its own folder in this repository. (affirmed 2026-12-23)
+
+- ALWAYS keep the app's running cost at or below about ₹1,000 a month. (affirmed 2026-12-23)
+
 ## Corrections
 
 <!-- Project-specific corrections from human feedback. -->
