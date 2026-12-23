@@ -1,0 +1,24 @@
+name: Bug found after merge
+description: Something that got past review and tests
+labels: [bug]
+body:
+  - type: input
+    id: original_task
+    attributes:
+      label: Original task
+      description: The issue number of the task that introduced it, or "unknown"
+      placeholder: "#12"
+    validations:
+      required: true
+  - type: textarea
+    id: what_happens
+    attributes:
+      label: What happens, and what should happen
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+    validations:
+      required: true

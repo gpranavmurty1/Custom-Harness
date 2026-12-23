@@ -6,7 +6,9 @@ Copy `.github/` into the product repository. It adds:
   green only when the right people have approved, and requests their reviews.
 - **Task cards to issues:** merging approved task cards to `main` creates or
   updates one issue per card. GitHub owns status and assignee after that.
-- **Templates:** a task form with the six sections, and a pull request checklist.
+- **Templates:** a task form with the six sections, a form for bugs found after
+  merge, and a pull request checklist with the numbers the
+  [metrics kit](../metrics-kit/README.md) needs.
 
 GitHub emails people about review requests and assignments, depending on each
 person's notification settings.

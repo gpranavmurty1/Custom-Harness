@@ -1,0 +1,7 @@
+{
+  "repo": "gpranavmurty1/Custom-Harness",
+  "storyLabel": "task",
+  "skipLabel": "no-metrics",
+  "ciWorkflow": "ci.yml",
+  "ignore": [".claude/", "aidlc/", "dist/", "node_modules/", "package-lock.json", "pnpm-lock.yaml", "yarn.lock"]
+}
