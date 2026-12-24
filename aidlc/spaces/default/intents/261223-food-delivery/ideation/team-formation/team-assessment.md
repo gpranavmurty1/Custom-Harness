@@ -88,6 +88,7 @@ Units, bolts, milestones and pull requests are explained in the ways of working 
 | Rough Mockups | Product owner | Approved | **Waiting** | Not passed under this rule |
 | Approval & Handoff | Product owner | Approved | **Waiting** | Not passed under this rule |
 | Practices Discovery | Product owner | Approved | **Waiting** | Not passed under this rule |
+| Requirements Analysis | Product owner | Approved, with ten review findings accepted as open (R-01 to R-10) | **Waiting** | Not passed under this rule |
 
 **Verbal approval, reported 23 December 2026:** the product owner says the lead developer has approved all six steps verbally. The rule asks for approval in writing, so the gates stay open until the lead developer confirms it in writing.
 
@@ -98,6 +99,8 @@ The first three steps were finished before this rule was set. Under the rule, Ro
 **Second exception, 23 December 2026:** the product owner approved Rough Mockups and chose to start Approval & Handoff without the lead developer's approval. This applies once, to Approval & Handoff only. The lead developer still needs to approve all five steps, and may ask for changes.
 
 **Third exception, 23 December 2026:** the product owner chose to start Practices Discovery on the strength of the verbal approval. This applies once, to Practices Discovery only. Written approval is still owed for all six steps. Reverse Engineering was skipped, because this is a new project with no existing app to study.
+
+**Fourth exception, 24 December 2026:** the product owner chose to start Requirements Analysis without the lead developer's written approval. The pull request had no review or comment from them at that point. This applies once, to Requirements Analysis only. Written approval is still owed for all seven finished steps, and the lead developer may ask for changes to any of them.
 
 ## After Launch
 
