@@ -1,0 +1,560 @@
+/*
+ * The look of every page. Colours, text sizes and spacing come from design-system-mapping.md and are
+ * named here once, so that the senior designer's changes stay in this file.
+ */
+:root {
+  --background: #fff8ee;
+  --surface: #ffffff;
+  --panel: #f6eadb;
+  --primary: #9b1c1c;
+  --on-primary: #ffffff;
+  --accent: #f2a72e;
+  --accent-soft: #ffe3b3;
+  --text: #2b1a12;
+  --muted: #5e4a3f;
+  --outline: #8a7265;
+  --line: #e6d5c3;
+  --success: #1e6b34;
+  --success-soft: #e3f2e1;
+  --error: #8c1d18;
+  --error-soft: #ffdad4;
+  --focus: #1a4fa3;
+
+  /* Text sizes follow the size that the reader chose on their own device. */
+  --headline: 500 1.75rem/1.286 Roboto, system-ui, sans-serif;
+  --title: 500 1.25rem/1.4 Roboto, system-ui, sans-serif;
+  --subtitle: 500 1rem/1.5 Roboto, system-ui, sans-serif;
+  --body: 400 1rem/1.5 Roboto, system-ui, sans-serif;
+  --small: 400 0.875rem/1.429 Roboto, system-ui, sans-serif;
+  --label: 500 0.875rem/1.429 Roboto, system-ui, sans-serif;
+  --field-label: 400 0.75rem/1.334 Roboto, system-ui, sans-serif;
+
+  --step-1: 4px;
+  --step-2: 8px;
+  --step-3: 12px;
+  --step-4: 16px;
+  --step-5: 20px;
+  --step-6: 24px;
+  --step-10: 40px;
+  --card-corner: 12px;
+  --popup-corner: 28px;
+  --press-size: 48px;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: var(--body);
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+h1 {
+  font: var(--headline);
+}
+
+h2 {
+  font: var(--title);
+}
+
+h3 {
+  font: var(--subtitle);
+}
+
+a {
+  color: var(--primary);
+}
+
+/* Whatever the keyboard has selected. The gap keeps blue away from red buttons. */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+h1:focus-visible,
+h2:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.hidden-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--step-2);
+  top: -100px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--press-size);
+  padding: 0 var(--step-4);
+  background: var(--surface);
+  font: var(--label);
+}
+
+.skip-link:focus {
+  top: var(--step-2);
+}
+
+/* The frame of each page */
+
+.test-notice {
+  padding: var(--step-2) var(--step-4);
+  background: var(--accent-soft);
+  font: var(--label);
+  text-align: center;
+}
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--step-1) var(--step-4);
+  min-height: 56px;
+  padding: var(--step-1) var(--step-4);
+  background: var(--primary);
+  color: var(--on-primary);
+  font: var(--title);
+}
+
+.top-bar a,
+.top-bar button {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--press-size);
+  min-height: var(--press-size);
+  padding: 0 var(--step-2);
+  border: 0;
+  background: none;
+  color: var(--on-primary);
+  font: var(--label);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.top-bar :focus-visible {
+  outline-color: var(--on-primary);
+}
+
+.staff-menu {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--step-1) var(--step-4);
+}
+
+.dish-name {
+  margin: 0;
+  font: var(--subtitle);
+}
+
+.top-bar .push {
+  margin-left: auto;
+}
+
+.top-bar .who {
+  font: var(--small);
+}
+
+main {
+  display: block;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--step-6) var(--step-4) var(--step-10);
+}
+
+main.wide {
+  max-width: 1200px;
+}
+
+@media (min-width: 1024px) {
+  main.wide {
+    padding-right: var(--step-10);
+    padding-left: var(--step-10);
+  }
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--step-4);
+}
+
+.stack.tight {
+  gap: var(--step-2);
+}
+
+.stack.loose {
+  gap: var(--step-6);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.small {
+  font: var(--small);
+}
+
+.kept-lines {
+  white-space: pre-line;
+}
+
+.card {
+  padding: var(--step-4);
+  border: 1px solid var(--line);
+  border-radius: var(--card-corner);
+  background: var(--surface);
+}
+
+.card.cash {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  font: var(--title);
+}
+
+/* Notices. Each says in words what is wrong. The colour only helps to find it. */
+
+.notice {
+  padding: var(--step-4);
+  border: 1px solid var(--accent);
+  border-radius: var(--card-corner);
+  background: var(--accent-soft);
+}
+
+.notice.problem {
+  border-color: var(--error);
+  background: var(--error-soft);
+  color: var(--error);
+}
+
+.notice.done {
+  border-color: var(--success);
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.notice.across {
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--step-3);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--press-size);
+  min-height: var(--press-size);
+  padding: var(--step-2) var(--step-6);
+  border: 1px solid var(--outline);
+  border-radius: 24px;
+  background: var(--surface);
+  color: var(--primary);
+  font: var(--label);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.main {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.button.across {
+  width: 100%;
+}
+
+.button.round {
+  padding: 0;
+  font: var(--title);
+}
+
+.button[aria-disabled='true'] {
+  border-color: var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  cursor: default;
+}
+
+/* Fields */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--step-1);
+}
+
+.field .box {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--outline);
+  border-radius: 4px 4px 0 0;
+  background: var(--panel);
+}
+
+.field .typing {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: var(--step-2) var(--step-4) 0;
+}
+
+.field label {
+  color: var(--muted);
+  font: var(--field-label);
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  min-height: 32px;
+  padding: var(--step-1) 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: var(--body);
+}
+
+.field select {
+  min-height: var(--press-size);
+}
+
+.field textarea {
+  min-height: 80px;
+  resize: vertical;
+}
+
+/* The box around the field carries the outline, so that the label is inside it. */
+.field :is(input, textarea, select):focus-visible {
+  outline: none;
+}
+
+.field .box:has(:is(input, textarea, select):focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.field .box button {
+  min-width: var(--press-size);
+  min-height: var(--press-size);
+  padding: 0 var(--step-3);
+  border: 0;
+  background: none;
+  color: var(--primary);
+  font: var(--label);
+  cursor: pointer;
+}
+
+.field.wrong .box {
+  border-bottom: 2px solid var(--error);
+}
+
+.field :is(input, textarea, select)[readonly],
+.field :is(input, textarea, select):disabled {
+  color: var(--muted);
+}
+
+.mistake {
+  color: var(--error);
+  font: var(--small);
+}
+
+/* Dishes and lines */
+
+.dish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--step-3);
+  padding: var(--step-3) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.dish .words {
+  flex: 1 1 160px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: var(--step-2);
+}
+
+.quantity output {
+  min-width: 2ch;
+  font: var(--subtitle);
+  text-align: center;
+}
+
+.lines li,
+.sum {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--step-4);
+  padding: var(--step-1) 0;
+}
+
+.sum {
+  border-top: 1px solid var(--line);
+  font: var(--subtitle);
+}
+
+/* The four steps */
+
+.steps li {
+  position: relative;
+  display: flex;
+  gap: var(--step-3);
+  padding: var(--step-2) 0;
+}
+
+.steps .mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--outline);
+  border-radius: 50%;
+  font: var(--label);
+}
+
+.steps .finished .mark {
+  border-color: var(--success);
+  background: var(--success);
+  color: var(--on-primary);
+}
+
+.steps [aria-current] .name {
+  font: var(--subtitle);
+}
+
+/* Lists of orders */
+
+.order-rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--step-2) var(--step-6);
+}
+
+.order-rows .grow {
+  flex: 1 1 200px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--step-3);
+}
+
+.facts dt {
+  color: var(--muted);
+  font: var(--small);
+}
+
+@media (min-width: 1024px) {
+  .side-by-side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--step-6);
+    align-items: start;
+  }
+}
+
+/* The pop-up */
+
+dialog {
+  width: min(400px, calc(100vw - 32px));
+  padding: var(--step-6);
+  border: 0;
+  border-radius: var(--popup-corner);
+  background: var(--surface);
+  color: var(--text);
+}
+
+dialog::backdrop {
+  background: rgb(43 26 18 / 60%);
+}
+
+/* The outline of a page while it loads */
+
+.outline span {
+  display: block;
+  height: var(--step-10);
+  margin-bottom: var(--step-4);
+  border-radius: var(--card-corner);
+  background: var(--panel);
+  animation: breathe 1.2s ease-in-out infinite alternate;
+}
+
+.outline span:first-child {
+  width: 60%;
+}
+
+@keyframes breathe {
+  to {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

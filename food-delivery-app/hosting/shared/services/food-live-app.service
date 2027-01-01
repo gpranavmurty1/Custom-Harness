@@ -1,0 +1,39 @@
+[Unit]
+Description=Food delivery app, live
+Wants=postgresql@18-live.service
+After=network-online.target postgresql@18-live.service
+Wants=network-online.target
+# It never gives up. After 5 starts in 10 minutes, note-start waits a minute before each try.
+StartLimitIntervalSec=0
+
+[Service]
+User=food-live
+Group=food-live
+Slice=food-live.slice
+# Counts the starts, and sends the alert at the fifth one in 10 minutes. The app has no part in it (R-19).
+ExecStartPre=-/opt/food/live/current/node/bin/node /opt/food/live/current/dist/program/hosting/computer/note-start.js /etc/food/live/settings.json started
+ExecStart=/opt/food/live/current/node/bin/node --max-old-space-size=200 /opt/food/live/current/dist/program/server/main.js /etc/food/live/settings.json
+Restart=always
+RestartSec=2
+TimeoutStartSec=120
+# The app gives running requests 10 seconds to finish.
+TimeoutStopSec=15
+MemoryMax=350M
+OOMScoreAdjust=-300
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/food/live /var/log/food/live
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

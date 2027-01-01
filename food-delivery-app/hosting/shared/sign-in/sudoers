@@ -1,0 +1,3 @@
+# Developers have no passwords on this computer, only keys. Every command they start this way is recorded.
+Defaults:%food-developers !visiblepw, use_pty, log_subcmds
+%food-developers ALL=(ALL:ALL) NOPASSWD: ALL

@@ -1,0 +1,530 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Account 1, the app: one computer in Mumbai and the door to it. Run in ap-south-1 only. See docs/hosting.md. No secrets, addresses or account numbers belong in this file.",
+  "Parameters": {
+    "SystemImage": {
+      "Type": "String",
+      "Default": "ubuntu_24_04",
+      "Description": "Ubuntu with long-term support"
+    },
+    "ComputerName": {
+      "Type": "String",
+      "Default": "food-app",
+      "AllowedPattern": "[a-z][a-z0-9-]{1,40}",
+      "Description": "A new name rents a new computer, which takes over the address. The old one stays until someone deletes it (docs/restore.md)"
+    },
+    "Developer1Email": { "Type": "String", "NoEcho": true },
+    "Developer2Email": { "Type": "String", "NoEcho": true },
+    "Developer3Email": { "Type": "String", "NoEcho": true },
+    "ProductOwnerEmail": { "Type": "String", "NoEcho": true },
+    "AlarmAccess": {
+      "Type": "String",
+      "NoEcho": true,
+      "Description": "PagerDuty's address for Amazon's own alarms (an access of its own)"
+    }
+  },
+  "Rules": {
+    "OnlyInMumbai": {
+      "Assertions": [
+        {
+          "Assert": { "Fn::Equals": [{ "Ref": "AWS::Region" }, "ap-south-1"] },
+          "AssertDescription": "Customers' details stay in India: use the region ap-south-1"
+        }
+      ]
+    }
+  },
+  "Resources": {
+    "Computer": {
+      "Type": "AWS::Lightsail::Instance",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "InstanceName": { "Ref": "ComputerName" },
+        "AvailabilityZone": "ap-south-1a",
+        "BlueprintId": { "Ref": "SystemImage" },
+        "BundleId": "micro_3_1",
+        "Networking": {
+          "Ports": [
+            {
+              "FromPort": 80,
+              "ToPort": 80,
+              "Protocol": "tcp",
+              "Cidrs": ["0.0.0.0/0"],
+              "Ipv6Cidrs": ["::/0"]
+            },
+            {
+              "FromPort": 443,
+              "ToPort": 443,
+              "Protocol": "tcp",
+              "Cidrs": ["0.0.0.0/0"],
+              "Ipv6Cidrs": ["::/0"]
+            }
+          ]
+        }
+      }
+    },
+    "FixedAddress": {
+      "Type": "AWS::Lightsail::StaticIp",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": { "StaticIpName": "food-app-address", "AttachedTo": { "Ref": "Computer" } }
+    },
+    "Warnings": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "TopicName": "food-app-warnings",
+        "Subscription": [
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer1Email" } },
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer2Email" } },
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer3Email" } }
+        ]
+      }
+    },
+    "Alarms": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "TopicName": "food-app-alarms",
+        "Subscription": [
+          { "Protocol": "https", "Endpoint": { "Ref": "AlarmAccess" } },
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer1Email" } },
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer2Email" } },
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer3Email" } }
+        ]
+      }
+    },
+    "DoorRights": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": { "Service": "lambda.amazonaws.com" },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "door",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "ThePortsOfThisComputerOnly",
+                  "Effect": "Allow",
+                  "Action": [
+                    "lightsail:PutInstancePublicPorts",
+                    "lightsail:GetInstancePortStates",
+                    "lightsail:GetInstanceMetricData",
+                    "lightsail:GetOperationsForResource"
+                  ],
+                  "Resource": { "Fn::GetAtt": ["Computer", "InstanceArn"] }
+                },
+                {
+                  "Sid": "Warn",
+                  "Effect": "Allow",
+                  "Action": "sns:Publish",
+                  "Resource": { "Ref": "Warnings" }
+                },
+                {
+                  "Sid": "OwnRecords",
+                  "Effect": "Allow",
+                  "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+                  "Resource": { "Fn::GetAtt": ["DoorRecords", "Arn"] }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "DoorRecords": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": { "LogGroupName": "/aws/lambda/food-door", "RetentionInDays": 30 }
+    },
+    "Door": {
+      "Type": "AWS::Lambda::Function",
+      "DependsOn": "DoorRecords",
+      "Properties": {
+        "FunctionName": "food-door",
+        "Description": "Opens port 22 for one address, and closes it after 2 hours",
+        "Runtime": "nodejs24.x",
+        "Architectures": ["arm64"],
+        "Handler": "door.handler",
+        "Code": "../dist/small-programs",
+        "MemorySize": 128,
+        "Timeout": 30,
+        "Role": { "Fn::GetAtt": ["DoorRights", "Arn"] },
+        "Environment": {
+          "Variables": {
+            "COMPUTER": { "Ref": "Computer" },
+            "WARNINGS": { "Ref": "Warnings" }
+          }
+        }
+      }
+    },
+    "DoorTimer": {
+      "Type": "AWS::Events::Rule",
+      "Properties": {
+        "Description": "Every 15 minutes",
+        "ScheduleExpression": "rate(15 minutes)",
+        "Targets": [{ "Id": "door", "Arn": { "Fn::GetAtt": ["Door", "Arn"] }, "Input": "{}" }]
+      }
+    },
+    "TimerMayStartDoor": {
+      "Type": "AWS::Lambda::Permission",
+      "Properties": {
+        "FunctionName": { "Ref": "Door" },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": { "Fn::GetAtt": ["DoorTimer", "Arn"] }
+      }
+    },
+    "DoorFails": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "food-door-fails",
+        "AlarmDescription": "The door program failed. Port 22 may still be open",
+        "Namespace": "AWS/Lambda",
+        "MetricName": "Errors",
+        "Dimensions": [{ "Name": "FunctionName", "Value": { "Ref": "Door" } }],
+        "Statistic": "Sum",
+        "Period": 900,
+        "EvaluationPeriods": 1,
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [{ "Ref": "Warnings" }]
+      }
+    },
+    "DoorDoesNotRun": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Properties": {
+        "AlarmName": "food-door-does-not-run",
+        "AlarmDescription": "The door program has not run for 45 minutes",
+        "Namespace": "AWS/Lambda",
+        "MetricName": "Invocations",
+        "Dimensions": [{ "Name": "FunctionName", "Value": { "Ref": "Door" } }],
+        "Statistic": "Sum",
+        "Period": 900,
+        "EvaluationPeriods": 3,
+        "Threshold": 1,
+        "ComparisonOperator": "LessThanThreshold",
+        "TreatMissingData": "breaching",
+        "AlarmActions": [{ "Ref": "Alarms" }]
+      }
+    },
+    "Developers": {
+      "Type": "AWS::IAM::Group",
+      "Properties": { "GroupName": "food-developers" }
+    },
+    "WhatDevelopersMayDo": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "Description": "Open the door and see measurements, only with a second proof of identity",
+        "Groups": [{ "Ref": "Developers" }, { "Ref": "Holders" }],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "OpenTheDoor",
+              "Effect": "Allow",
+              "Action": ["lambda:InvokeFunction", "lambda:GetFunction"],
+              "Resource": { "Fn::GetAtt": ["Door", "Arn"] },
+              "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
+            },
+            {
+              "Sid": "SeeMeasurements",
+              "Effect": "Allow",
+              "Action": [
+                "lightsail:GetInstance",
+                "lightsail:GetInstances",
+                "lightsail:GetInstanceMetricData",
+                "lightsail:GetInstancePortStates",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:GetMetricData",
+                "lambda:ListFunctions"
+              ],
+              "Resource": "*",
+              "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
+            },
+            {
+              "Sid": "OwnSecondProof",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ChangePassword",
+                "iam:CreateVirtualMFADevice",
+                "iam:EnableMFADevice",
+                "iam:ListMFADevices",
+                "iam:ResyncMFADevice",
+                "iam:GetUser"
+              ],
+              "Resource": [
+                { "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:user/${!aws:username}" },
+                { "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:mfa/${!aws:username}*" }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Holders": {
+      "Type": "AWS::IAM::Group",
+      "Properties": { "GroupName": "food-holders" }
+    },
+    "WhatHoldersMayDo": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Properties": {
+        "Description": "Rent, stop and delete computers for a restore, and become the builder. Only with a second proof",
+        "Groups": [{ "Ref": "Holders" }],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Computers",
+              "Effect": "Allow",
+              "Action": [
+                "lightsail:AllocateStaticIp",
+                "lightsail:AttachStaticIp",
+                "lightsail:CreateInstances",
+                "lightsail:DeleteInstance",
+                "lightsail:DetachStaticIp",
+                "lightsail:Get*",
+                "lightsail:PutInstancePublicPorts",
+                "lightsail:RebootInstance",
+                "lightsail:ReleaseStaticIp",
+                "lightsail:StartInstance",
+                "lightsail:StopInstance",
+                "lightsail:TagResource"
+              ],
+              "Resource": "*",
+              "Condition": {
+                "Bool": { "aws:MultiFactorAuthPresent": "true" },
+                "StringEquals": { "aws:RequestedRegion": "ap-south-1" }
+              }
+            },
+            {
+              "Sid": "BecomeTheBuilder",
+              "Effect": "Allow",
+              "Action": "sts:AssumeRole",
+              "Resource": { "Fn::GetAtt": ["Builder", "Arn"] },
+              "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
+            }
+          ]
+        }
+      }
+    },
+    "Builder": {
+      "Type": "AWS::IAM::Role",
+      "Metadata": {
+        "WhySoWide": "Runs this template, so it may change everything in it. It lasts 1 hour, asks for a fresh second proof, and every use is announced by email"
+      },
+      "Properties": {
+        "RoleName": "food-builder",
+        "MaxSessionDuration": 3600,
+        "ManagedPolicyArns": [
+          { "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/AdministratorAccess" }
+        ],
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": { "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:root" }
+              },
+              "Action": "sts:AssumeRole",
+              "Condition": {
+                "Bool": { "aws:MultiFactorAuthPresent": "true" },
+                "NumericLessThan": { "aws:MultiFactorAuthAge": "300" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "ActionRecords": {
+      "Type": "AWS::S3::Bucket",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            { "ServerSideEncryptionByDefault": { "SSEAlgorithm": "AES256" } }
+          ]
+        },
+        "LifecycleConfiguration": {
+          "Rules": [{ "Id": "ninety-days", "Status": "Enabled", "ExpirationInDays": 90 }]
+        }
+      }
+    },
+    "WhoMayWriteActionRecords": {
+      "Type": "AWS::S3::BucketPolicy",
+      "Properties": {
+        "Bucket": { "Ref": "ActionRecords" },
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonsOwnRecordLooks",
+              "Effect": "Allow",
+              "Principal": { "Service": "cloudtrail.amazonaws.com" },
+              "Action": "s3:GetBucketAcl",
+              "Resource": { "Fn::GetAtt": ["ActionRecords", "Arn"] },
+              "Condition": {
+                "StringEquals": { "aws:SourceAccount": { "Ref": "AWS::AccountId" } }
+              }
+            },
+            {
+              "Sid": "AmazonsOwnRecordWrites",
+              "Effect": "Allow",
+              "Principal": { "Service": "cloudtrail.amazonaws.com" },
+              "Action": "s3:PutObject",
+              "Resource": { "Fn::Sub": "${ActionRecords.Arn}/AWSLogs/${AWS::AccountId}/*" },
+              "Condition": {
+                "StringEquals": {
+                  "aws:SourceAccount": { "Ref": "AWS::AccountId" },
+                  "s3:x-amz-acl": "bucket-owner-full-control"
+                }
+              }
+            },
+            {
+              "Sid": "OnlyEncrypted",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:*",
+              "Resource": [
+                { "Fn::GetAtt": ["ActionRecords", "Arn"] },
+                { "Fn::Sub": "${ActionRecords.Arn}/*" }
+              ],
+              "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+            }
+          ]
+        }
+      }
+    },
+    "RecordOfActions": {
+      "Type": "AWS::CloudTrail::Trail",
+      "DependsOn": "WhoMayWriteActionRecords",
+      "Metadata": {
+        "Why": "Without a record of actions, Amazon cannot announce that the role builder was used"
+      },
+      "Properties": {
+        "TrailName": "food-app-actions",
+        "IsLogging": true,
+        "IsMultiRegionTrail": false,
+        "IncludeGlobalServiceEvents": true,
+        "EnableLogFileValidation": true,
+        "S3BucketName": { "Ref": "ActionRecords" }
+      }
+    },
+    "BuilderIsUsed": {
+      "Type": "AWS::Events::Rule",
+      "DependsOn": "RecordOfActions",
+      "Properties": {
+        "Description": "Says by email whenever someone becomes the builder",
+        "EventPattern": {
+          "source": ["aws.sts"],
+          "detail-type": ["AWS API Call via CloudTrail"],
+          "detail": {
+            "eventName": ["AssumeRole"],
+            "requestParameters": { "roleArn": [{ "Fn::GetAtt": ["Builder", "Arn"] }] }
+          }
+        },
+        "Targets": [
+          {
+            "Id": "warnings",
+            "Arn": { "Ref": "Warnings" },
+            "InputTransformer": {
+              "InputPathsMap": { "when": "$.time" },
+              "InputTemplate": "\"Account 1: someone used the role builder at <when>. If it was none of the holders, see docs/repair.md\""
+            }
+          }
+        ]
+      }
+    },
+    "WhoMaySendWarnings": {
+      "Type": "AWS::SNS::TopicPolicy",
+      "Properties": {
+        "Topics": [{ "Ref": "Warnings" }, { "Ref": "Alarms" }],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonForThisAccountOnly",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": [
+                  "events.amazonaws.com",
+                  "cloudwatch.amazonaws.com",
+                  "budgets.amazonaws.com"
+                ]
+              },
+              "Action": "sns:Publish",
+              "Resource": [{ "Ref": "Warnings" }, { "Ref": "Alarms" }],
+              "Condition": {
+                "StringEquals": { "aws:SourceAccount": { "Ref": "AWS::AccountId" } }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "Cost": {
+      "Type": "AWS::Budgets::Budget",
+      "Properties": {
+        "Budget": {
+          "BudgetName": "food-app-account-1",
+          "BudgetType": "COST",
+          "TimeUnit": "MONTHLY",
+          "BudgetLimit": { "Amount": 7.5, "Unit": "USD" },
+          "CostTypes": { "IncludeTax": false, "IncludeCredit": false, "IncludeRefund": false }
+        },
+        "NotificationsWithSubscribers": [
+          {
+            "Notification": {
+              "NotificationType": "FORECASTED",
+              "ComparisonOperator": "GREATER_THAN",
+              "Threshold": 100,
+              "ThresholdType": "PERCENTAGE"
+            },
+            "Subscribers": [
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "ProductOwnerEmail" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer1Email" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer2Email" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer3Email" } }
+            ]
+          },
+          {
+            "Notification": {
+              "NotificationType": "ACTUAL",
+              "ComparisonOperator": "GREATER_THAN",
+              "Threshold": 100,
+              "ThresholdType": "PERCENTAGE"
+            },
+            "Subscribers": [
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "ProductOwnerEmail" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer1Email" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer2Email" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer3Email" } }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "Address": {
+      "Description": "Goes into the template of account 2 (ComputerAddress). Do not write it into the repository",
+      "Value": { "Fn::GetAtt": ["FixedAddress", "IpAddress"] }
+    }
+  }
+}

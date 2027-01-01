@@ -8,8 +8,8 @@
 - **Scope**: feature
 - **Start Date**: 2026-12-23T02:00:12Z
 - **Question Id**: c59de4c3
-- **State Version**: 8
-- **Active Agent**: aidlc-product-agent
+- **State Version**: 9
+- **Active Agent**: aidlc-architect-agent
 - **Worktree Path**:
 - **Bolt Refs**:
 - **Practices Affirmed Timestamp**: 2026-12-23T08:37:56Z
@@ -35,8 +35,8 @@
 
 ## Execution Plan Summary
 - **Total Stages**: 31
-- **Completed**: 11
-- **In Progress**: user-stories
+- **Completed**: 17
+- **In Progress**: functional-design
 
 ## Runtime State
 - **Revision Count**: 4
@@ -44,13 +44,31 @@
 - **Construction Iteration**: unit-major
 - **Construction Execution**: serial
 
+- **Unit Ownership**: team
+
+- **Home Location**: https://github.com/gpranavmurty1/Custom-Harness.git
+
+- **Skeleton Stance**: on
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Phase Progress
 <!-- Status values: Pending, Active, Verified, Skipped -->
 
 - **Initialization**: Verified
 - **Ideation**: Verified
-- **Inception**: Active
-- **Construction**: Pending
+- **Inception**: Verified
+- **Construction**: Active
 - **Operation**: Pending
 
 ## Stage Progress
@@ -74,19 +92,19 @@
 - [S] reverse-engineering — SKIP
 - [x] practices-discovery — EXECUTE
 - [x] requirements-analysis — EXECUTE
-- [-] user-stories — EXECUTE
-- [ ] refined-mockups — EXECUTE
-- [ ] domain-design — EXECUTE
-- [ ] units-generation — EXECUTE
-- [ ] contract-design — EXECUTE
-- [ ] delivery-planning — EXECUTE
+- [x] user-stories — EXECUTE
+- [x] refined-mockups — EXECUTE
+- [x] domain-design — EXECUTE
+- [x] units-generation — EXECUTE
+- [x] contract-design — EXECUTE
+- [x] delivery-planning — EXECUTE
 
 ### CONSTRUCTION PHASE
-- [ ] functional-design — EXECUTE
-- [ ] nfr-requirements — EXECUTE
-- [ ] nfr-design — EXECUTE
-- [ ] infrastructure-design — EXECUTE
-- [ ] code-generation — EXECUTE
+- [-] functional-design — EXECUTE
+- [-] nfr-requirements — EXECUTE
+- [-] nfr-design — EXECUTE
+- [-] infrastructure-design — EXECUTE
+- [-] code-generation — EXECUTE
 - [ ] build-and-test — EXECUTE
 - [ ] ci-pipeline — EXECUTE
 
@@ -99,14 +117,27 @@
 - [ ] performance-validation — EXECUTE
 - [ ] feedback-optimization — EXECUTE
 
+## Unit Progress
+<!-- Derived, engine-owned projection; routing ignores hand edits. -->
+| unit | owner | functional-design | nfr-requirements | nfr-design | infrastructure-design | code-generation | gate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| u1-first-order | - | [x] | [x] | [x] | [x] | [?] | [?] |
+| u2-menu | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u3-hours-and-area | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u5-order-tracking | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u7-delivery-changes | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u4-cart-and-checkout | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u6-order-handling | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+| u8-staff-and-totals | - | [ ] | [ ] | [ ] | [ ] | [ ] | [ ] |
+
 ## Current Status
-- **Lifecycle Phase**: INCEPTION
-- **Current Stage**: user-stories
-- **Next Stage**: refined-mockups
+- **Lifecycle Phase**: CONSTRUCTION
+- **Current Stage**: functional-design
+- **Next Stage**: nfr-requirements
 - **Status**: Running
-- **Last Updated**: 2026-12-24T02:59:54Z
+- **Last Updated**: 2027-01-01T09:20:22Z
 
 ## Session Resume Point
-- **Last Completed Stage**: requirements-analysis
-- **Next Action**: Execute User Stories
+- **Last Completed Stage**: delivery-planning
+- **Next Action**: Execute Functional Design
 - **Pending Artifacts**: none

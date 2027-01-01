@@ -89,6 +89,17 @@ Units, bolts, milestones and pull requests are explained in the ways of working 
 | Approval & Handoff | Product owner | Approved | **Waiting** | Not passed under this rule |
 | Practices Discovery | Product owner | Approved | **Waiting** | Not passed under this rule |
 | Requirements Analysis | Product owner | Approved, with ten review findings accepted as open (R-01 to R-10) | **Waiting** | Not passed under this rule |
+| User Stories | Product owner | Approved, with seven review findings accepted as open (R-01 to R-07) | **Waiting** | Not passed under this rule |
+| Refined Mockups | Product owner | Approved, with nine review findings accepted as open (R-01 to R-09) | **Waiting** | Not passed under this rule |
+| Domain Design | Product owner | Approved, with six review findings accepted as open (R-01 to R-06) | **Waiting** | Not passed under this rule |
+| Units Generation | Product owner | Approved, with six review findings accepted as open (R-01 to R-06) | **Waiting** | Not passed under this rule |
+| Contract Design | Product owner | Approved, with nine review findings accepted as open (R-01 to R-09) | **Waiting** | Not passed under this rule |
+| Delivery Planning | Product owner | Approved | **Waiting** | Not passed under this rule |
+| Functional Design, U1 only | Product owner | Approved, with three review findings accepted as open (R-04, R-09, R-10) | **Waiting** | Not passed under this rule |
+| NFR Requirements, U1 only | Product owner | Approved, with nine review findings accepted as open (R-01 to R-09) | **Waiting** | Not passed under this rule |
+| NFR Design, U1 only | Product owner | Approved, with six review findings accepted as open (R-15 to R-20) | **Waiting** | Not passed under this rule |
+| Infrastructure Design, U1 only | Product owner | Approved, with nine review findings accepted as open (R-05 and R-14 to R-21) | **Waiting** | Not passed under this rule |
+| Code Generation, U1 only | Product owner | Approved, with five review findings accepted as open (R-06 to R-10). They must be fixed before the hosting is used | **Waiting** | Not passed under this rule |
 
 **Verbal approval, reported 23 December 2026:** the product owner says the lead developer has approved all six steps verbally. The rule asks for approval in writing, so the gates stay open until the lead developer confirms it in writing.
 
@@ -101,6 +112,30 @@ The first three steps were finished before this rule was set. Under the rule, Ro
 **Third exception, 23 December 2026:** the product owner chose to start Practices Discovery on the strength of the verbal approval. This applies once, to Practices Discovery only. Written approval is still owed for all six steps. Reverse Engineering was skipped, because this is a new project with no existing app to study.
 
 **Fourth exception, 24 December 2026:** the product owner chose to start Requirements Analysis without the lead developer's written approval. The pull request had no review or comment from them at that point. This applies once, to Requirements Analysis only. Written approval is still owed for all seven finished steps, and the lead developer may ask for changes to any of them.
+
+**Fifth exception, 24 December 2026:** the product owner chose to start User Stories without the lead developer's written approval. This applies once, to User Stories only. Written approval is still owed for all eight finished steps.
+
+**Sixth exception, 24 December 2026:** the product owner chose to start Refined Mockups without the lead developer's written approval. This applies once, to Refined Mockups only. Written approval is still owed for all nine finished steps.
+
+**Seventh exception, 24 December 2026:** the product owner chose to start Domain Design without the lead developer's written approval. This applies once, to Domain Design only. Written approval is still owed for all ten finished steps.
+
+**Eighth exception, 24 December 2026:** the product owner chose to start Units Generation without the lead developer's written approval. This applies once, to Units Generation only. Written approval is still owed for all eleven finished steps.
+
+**Ninth exception, 25 December 2026:** the product owner chose to start Contract Design without the lead developer's written approval. This applies once, to Contract Design only. Written approval is still owed for all twelve finished steps.
+
+**Tenth exception, 27 December 2026:** the product owner chose to start Delivery Planning without the lead developer's written approval. This applies once, to Delivery Planning only. Written approval is still owed for all thirteen finished steps.
+
+**Eleventh exception, 30 December 2026:** the product owner chose to start Functional Design for U1 without the lead developer's written approval. This applies once, to U1's Functional Design only. Written approval is still owed for all fourteen finished steps.
+
+**Twelfth exception, 30 December 2026:** the product owner chose to start NFR Requirements for U1 without the lead developer's written approval. This applies once, to U1's NFR Requirements only. Written approval is still owed for all fifteen finished steps.
+
+**Thirteenth exception, 31 December 2026:** the product owner chose to start NFR Design for U1 without the lead developer's written approval. This applies once, to U1's NFR Design only. Written approval is still owed for all sixteen finished steps.
+
+**Fourteenth exception, 31 December 2026:** the product owner chose to start Infrastructure Design for U1 without the lead developer's written approval. This applies once, to U1's Infrastructure Design only. Written approval is still owed for all seventeen finished steps.
+
+**Fifteenth exception, 31 December 2026:** the product owner chose to start Code Generation for U1 without the lead developer's written approval. This applies once, to U1's Code Generation only. Written approval is still owed for all eighteen finished steps.
+
+**Pull request 1, merged 24 December 2026:** it put all eight steps on `main`. It was merged from the product owner's account, with no review or comment from anyone else. The merge is not the lead developer's approval, and it did not follow the rule that someone other than the author approves each change first.
 
 ## After Launch
 

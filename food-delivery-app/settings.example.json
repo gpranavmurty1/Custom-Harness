@@ -1,0 +1,19 @@
+{
+  "environment": "staging",
+  "addresses": ["https://staging.order.example"],
+  "port": 4200,
+  "behindWebServer": true,
+  "pagesFolder": "/srv/food-staging/current/dist/pages",
+  "recordsFolder": "/srv/food-staging/records",
+  "stateFolder": "/srv/food-staging/state",
+  "secretsFile": "/etc/food/staging/secrets.json",
+  "openingHoursFile": "/etc/food/opening-hours.json",
+  "senderStateFile": null,
+  "watchComputer": false,
+  "alerts": {
+    "pagerDutyAddress": "https://events.pagerduty.com/v2/enqueue",
+    "warningsAddress": "https://sns.ap-south-1.amazonaws.com/",
+    "warningsRegion": "ap-south-1",
+    "repairSteps": "https://github.com/example/example/blob/main/food-delivery-app/docs/repair.md"
+  }
+}

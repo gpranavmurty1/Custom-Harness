@@ -1,0 +1,35 @@
+# No [Install] part: only food-staging-hours starts staging, so that it stays off after a restart while
+# customers order.
+[Unit]
+Description=Food delivery app, staging
+Requires=postgresql@18-staging.service
+After=network-online.target postgresql@18-staging.service food-live-app.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=food-staging
+Group=food-staging
+Slice=food-staging.slice
+ExecStart=/srv/food-staging/current/node/bin/node --max-old-space-size=120 /srv/food-staging/current/dist/program/server/main.js /etc/food/staging/settings.json
+Restart=always
+RestartSec=30
+TimeoutStopSec=15
+# When memory runs out, staging is stopped first.
+OOMScoreAdjust=900
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/srv/food-staging/state /srv/food-staging/records
+# Staging cannot even see the live app's settings, secrets, records or files.
+InaccessiblePaths=/etc/food/live /etc/food/backups /etc/food/installer /var/lib/food /var/log/food /var/spool/food /opt/food/live
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+UMask=0027
