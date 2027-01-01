@@ -1,0 +1,31 @@
+[Unit]
+Description=Sends backups and security records away
+After=network-online.target postgresql@18-live.service
+Wants=network-online.target
+StartLimitIntervalSec=0
+
+[Service]
+User=food-sender
+Group=food-sender
+Slice=food-live.slice
+ExecStart=/opt/food/live/current/node/bin/node --max-old-space-size=48 /opt/food/live/current/dist/program/hosting/backups/send.js /etc/food/backups/settings.json /etc/food/backups/secrets.json
+Restart=always
+RestartSec=10
+MemoryMax=80M
+OOMScoreAdjust=-100
+
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/var/spool/food /var/lib/food/sender /var/log/food/visits
+InaccessiblePaths=/etc/food/live /etc/food/staging /etc/food/installer
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

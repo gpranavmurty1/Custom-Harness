@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# The app's own commands, with the app's own account: sudo food-app live create-staff ...
+set -euo pipefail
+case "${1:-}" in
+  live) program=/opt/food/live/current ;;
+  staging) program=/srv/food-staging/current ;;
+  *)
+    printf 'Use it like this: food-app live|staging <command>\n' >&2
+    exit 1
+    ;;
+esac
+place="$1"
+shift
+exec /usr/sbin/runuser -u "food-$place" -- \
+  "$program/node/bin/node" "$program/dist/program/server/commands/run.js" "/etc/food/$place/settings.json" "$@"

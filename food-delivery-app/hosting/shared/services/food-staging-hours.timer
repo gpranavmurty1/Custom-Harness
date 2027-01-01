@@ -1,0 +1,10 @@
+[Unit]
+Description=Looks every 5 minutes whether staging may run
+
+[Timer]
+OnBootSec=2min
+OnCalendar=*:2/5
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

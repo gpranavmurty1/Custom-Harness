@@ -1,0 +1,65 @@
+{
+  "name": "food-delivery-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Food delivery app for one restaurant: customers order, the restaurant manages, riders deliver",
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "npm run build:pages && npm run build:program && npm run build:small-programs",
+    "build:pages": "vite build --config vite.customer.config.ts && vite build --config vite.staff.config.ts && node scripts/compress-pages.ts",
+    "build:program": "tsc -p tsconfig.build.json",
+    "build:small-programs": "vite build --config vite.small-programs.config.ts",
+    "typecheck": "tsc -p tsconfig.server.json && tsc -p tsconfig.web.json && tsc -p tsconfig.tests.json",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run tests/u1-first-order",
+    "test:coverage": "vitest run tests/u1-first-order --coverage",
+    "test:browser": "playwright test tests/u1-first-order/browser",
+    "try": "node scripts/try-out.ts"
+  },
+  "dependencies": {
+    "@fastify/cookie": "11.1.6",
+    "@fastify/static": "11.0.0",
+    "age-encryption": "0.4.0",
+    "aws4fetch": "1.0.20",
+    "fastify": "5.12.10",
+    "pg": "8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.15",
+    "@types/node": "26.6.12",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "embedded-postgres": "18.7.0-beta.19",
+    "eslint": "10.17.0",
+    "eslint-plugin-jsx-a11y": "6.10.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jsdom": "31.3.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  },
+  "overrides": {
+    "glob": "15.0.20",
+    "eslint-plugin-jsx-a11y": {
+      "eslint": "$eslint"
+    }
+  }
+}

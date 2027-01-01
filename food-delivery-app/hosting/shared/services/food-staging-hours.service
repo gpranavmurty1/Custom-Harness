@@ -1,0 +1,10 @@
+# Starts and stops staging by the opening hours. The second line closes the "keeps crashing" alert when the
+# live app has been running quietly for 10 minutes.
+[Unit]
+Description=Staging's hours
+
+[Service]
+Type=oneshot
+ExecStart=/opt/food/live/current/node/bin/node /opt/food/live/current/dist/program/hosting/computer/staging-hours.js /etc/food/installer/settings.json
+ExecStart=/usr/sbin/runuser -u food-live -- /opt/food/live/current/node/bin/node /opt/food/live/current/dist/program/hosting/computer/note-start.js /etc/food/live/settings.json quiet
+TimeoutStartSec=2min

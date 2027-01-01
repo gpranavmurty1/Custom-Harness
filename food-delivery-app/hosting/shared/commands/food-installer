@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# The installer's commands: sudo food-installer status, go-back, staging-pass, releases on ...
+# Only one at a time: the timer and a person must not change versions together. The lock goes by itself
+# when the program ends, however it ends.
+set -euo pipefail
+PROGRAM=/opt/food/live/current
+exec /usr/bin/flock --timeout 900 /run/food-installer.lock \
+  "$PROGRAM/node/bin/node" --max-old-space-size=64 "$PROGRAM/dist/program/hosting/installer/run.js" \
+  /etc/food/installer/settings.json "$@"

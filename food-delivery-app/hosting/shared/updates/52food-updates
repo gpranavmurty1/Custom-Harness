@@ -1,0 +1,15 @@
+// Security updates by themselves, every night at 4:00 (services/apt-daily-upgrade.timer.d).
+// Ubuntu's own list covers only its own programs. These lines add the makers' sources (NFR8.8).
+Unattended-Upgrade::Origins-Pattern {
+  "origin=Ubuntu,archive=${distro_codename}-security,label=Ubuntu";
+  "origin=apt.postgresql.org";
+  "origin=cloudsmith/caddy/stable";
+  "origin=gh";
+};
+APT::Periodic::Update-Package-Lists "1";
+APT::Periodic::Unattended-Upgrade "1";
+Unattended-Upgrade::Remove-Unused-Dependencies "true";
+// A restart only when an update needs one. The jobs at 5:05 and 5:15 come after it.
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-WithUsers "true";
+Unattended-Upgrade::Automatic-Reboot-Time "04:15";

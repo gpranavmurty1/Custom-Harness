@@ -1,0 +1,10 @@
+# Every 5 minutes. The installer itself knows that normal releases happen from 5:45 to 6:30 only.
+[Unit]
+Description=Looks for approved versions every 5 minutes
+
+[Timer]
+OnCalendar=*:0/5
+AccuracySec=5s
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,16 @@
+# Fetches approved versions and installs them. It changes the system, so it runs with full rights. It
+# listens to nobody: it only fetches, and believes nothing without a proof.
+[Unit]
+Description=Looks for approved versions
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/food-installer look
+# If the computer stops in the middle of a release, the next look finishes it or goes back.
+TimeoutStartSec=20min
+Nice=10
+OOMScoreAdjust=300
+PrivateTmp=true
+UMask=0022

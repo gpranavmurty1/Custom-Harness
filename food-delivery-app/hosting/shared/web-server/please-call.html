@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Please call us</title>
+    <style>
+      body {
+        margin: 0 auto;
+        max-width: 32rem;
+        padding: 3rem 1rem;
+        color: #1c1b1f;
+        background: #fff;
+        font:
+          1rem/1.5 system-ui,
+          sans-serif;
+      }
+      a {
+        display: inline-block;
+        min-height: 48px;
+        box-sizing: border-box;
+        padding: 0.75rem 1.5rem;
+        border-radius: 1.5rem;
+        color: #fff;
+        background: #1f5f3a;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid #0b57d0;
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>{{env `RESTAURANT_NAME` | html}}</h1>
+      <p>We cannot take orders here right now. Please call us.</p>
+      <p>
+        <a href="tel:{{env `RESTAURANT_PHONE` | html}}">Call {{env `RESTAURANT_PHONE` | html}}</a>
+      </p>
+      <p>If you have already ordered, we can tell you how your order is doing on the phone.</p>
+    </main>
+  </body>
+</html>

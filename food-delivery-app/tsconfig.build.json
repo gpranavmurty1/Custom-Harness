@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.server.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "rootDir": ".",
+    "outDir": "dist/program",
+    "sourceMap": false
+  },
+  "include": ["shared", "server", "hosting/installer", "hosting/backups", "hosting/computer"]
+}

@@ -1,0 +1,5 @@
+# Staging: at most a quarter of the processor when the live app wants it, and 260 MB for everything (NFR4.6).
+[Slice]
+CPUWeight=100
+MemoryMax=260M
+MemorySwapMax=128M

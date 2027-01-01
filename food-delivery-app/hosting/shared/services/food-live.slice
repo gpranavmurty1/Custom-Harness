@@ -1,0 +1,3 @@
+# Everything that customers need. When the processor is busy, it gets three times what staging gets.
+[Slice]
+CPUWeight=300

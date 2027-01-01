@@ -1,0 +1,88 @@
+{
+  "stage": "code-generation",
+  "unit": "u1-first-order",
+  "version": 1,
+  "writes": [
+    {
+      "path": "food-delivery-app/.gitignore"
+    },
+    {
+      "path": "food-delivery-app/.npmrc"
+    },
+    {
+      "path": "food-delivery-app/.prettierignore"
+    },
+    {
+      "path": "food-delivery-app/.prettierrc.json"
+    },
+    {
+      "path": "food-delivery-app/database/"
+    },
+    {
+      "path": "food-delivery-app/docs/"
+    },
+    {
+      "path": "food-delivery-app/eslint.config.js"
+    },
+    {
+      "path": "food-delivery-app/hosting/"
+    },
+    {
+      "path": "food-delivery-app/package-lock.json"
+    },
+    {
+      "path": "food-delivery-app/package.json"
+    },
+    {
+      "path": "food-delivery-app/playwright.config.ts"
+    },
+    {
+      "path": "food-delivery-app/scripts/"
+    },
+    {
+      "path": "food-delivery-app/server/"
+    },
+    {
+      "path": "food-delivery-app/settings.example.json"
+    },
+    {
+      "path": "food-delivery-app/shared/"
+    },
+    {
+      "path": "food-delivery-app/tests/"
+    },
+    {
+      "path": "food-delivery-app/tsconfig.base.json"
+    },
+    {
+      "path": "food-delivery-app/tsconfig.build.json"
+    },
+    {
+      "path": "food-delivery-app/tsconfig.server.json"
+    },
+    {
+      "path": "food-delivery-app/tsconfig.tests.json"
+    },
+    {
+      "path": "food-delivery-app/tsconfig.web.json"
+    },
+    {
+      "path": "food-delivery-app/vite.customer.config.ts"
+    },
+    {
+      "path": "food-delivery-app/vite.pages.ts"
+    },
+    {
+      "path": "food-delivery-app/vite.small-programs.config.ts"
+    },
+    {
+      "path": "food-delivery-app/vite.staff.config.ts"
+    },
+    {
+      "path": "food-delivery-app/vitest.config.ts"
+    },
+    {
+      "path": "food-delivery-app/web/"
+    }
+  ]
+}

@@ -1,0 +1,1073 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Account 2, safety. Run twice: in Mumbai (ap-south-1) for backups, security records and the web address, and in Singapore (ap-southeast-1) for the minute check. See docs/hosting.md. No secrets, addresses or account numbers belong in this file.",
+  "Parameters": {
+    "WebAddress": {
+      "Type": "String",
+      "NoEcho": true,
+      "Description": "The app's part of the restaurant's address, without https://"
+    },
+    "ComputerAddress": {
+      "Type": "String",
+      "NoEcho": true,
+      "Description": "The computer's internet address, from the outputs of account 1"
+    },
+    "PracticeAddress": {
+      "Type": "String",
+      "NoEcho": true,
+      "Default": "",
+      "Description": "Only during a restore practice: the internet address of the practice computer"
+    },
+    "SecurityRecordDays": {
+      "Type": "Number",
+      "Default": 8,
+      "MinValue": 8,
+      "Description": "Stays 8 with test records only, until the privacy adviser has answered. It sets the lock and the deletion together"
+    },
+    "RepairSteps": { "Type": "String", "Description": "Web address of docs/repair.md" },
+    "Developer1Email": { "Type": "String", "NoEcho": true },
+    "Developer2Email": { "Type": "String", "NoEcho": true },
+    "Developer3Email": { "Type": "String", "NoEcho": true },
+    "ProductOwnerEmail": { "Type": "String", "NoEcho": true },
+    "AlarmAccess": {
+      "Type": "String",
+      "NoEcho": true,
+      "Description": "PagerDuty's address for Amazon's own alarms (an access of its own)"
+    }
+  },
+  "Rules": {
+    "OnlyInTwoPlaces": {
+      "Assertions": [
+        {
+          "Assert": {
+            "Fn::Contains": [["ap-south-1", "ap-southeast-1"], { "Ref": "AWS::Region" }]
+          },
+          "AssertDescription": "Use ap-south-1 (Mumbai) or ap-southeast-1 (Singapore)"
+        }
+      ]
+    }
+  },
+  "Conditions": {
+    "InMumbai": { "Fn::Equals": [{ "Ref": "AWS::Region" }, "ap-south-1"] },
+    "InSingapore": { "Fn::Equals": [{ "Ref": "AWS::Region" }, "ap-southeast-1"] },
+    "HasPractice": {
+      "Fn::And": [
+        { "Condition": "InMumbai" },
+        { "Fn::Not": [{ "Fn::Equals": [{ "Ref": "PracticeAddress" }, ""] }] }
+      ]
+    }
+  },
+  "Resources": {
+    "Warnings": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "TopicName": "food-warnings",
+        "Subscription": [
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer1Email" } },
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer2Email" } },
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer3Email" } }
+        ]
+      }
+    },
+    "Alarms": {
+      "Type": "AWS::SNS::Topic",
+      "Properties": {
+        "TopicName": "food-alarms",
+        "Subscription": [
+          { "Protocol": "https", "Endpoint": { "Ref": "AlarmAccess" } },
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer1Email" } },
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer2Email" } },
+          { "Protocol": "email", "Endpoint": { "Ref": "Developer3Email" } }
+        ]
+      }
+    },
+    "WhoMaySendWarnings": {
+      "Type": "AWS::SNS::TopicPolicy",
+      "Properties": {
+        "Topics": [{ "Ref": "Warnings" }, { "Ref": "Alarms" }],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonForThisAccountOnly",
+              "Effect": "Allow",
+              "Principal": {
+                "Service": [
+                  "events.amazonaws.com",
+                  "cloudwatch.amazonaws.com",
+                  "budgets.amazonaws.com"
+                ]
+              },
+              "Action": "sns:Publish",
+              "Resource": [{ "Ref": "Warnings" }, { "Ref": "Alarms" }],
+              "Condition": {
+                "StringEquals": { "aws:SourceAccount": { "Ref": "AWS::AccountId" } }
+              }
+            }
+          ]
+        }
+      }
+    },
+
+    "Backups": {
+      "Type": "AWS::S3::Bucket",
+      "Condition": "InMumbai",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "ObjectLockEnabled": true,
+        "ObjectLockConfiguration": {
+          "ObjectLockEnabled": "Enabled",
+          "Rule": { "DefaultRetention": { "Mode": "COMPLIANCE", "Days": 8 } }
+        },
+        "VersioningConfiguration": { "Status": "Enabled" },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "OwnershipControls": { "Rules": [{ "ObjectOwnership": "BucketOwnerEnforced" }] },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            { "ServerSideEncryptionByDefault": { "SSEAlgorithm": "AES256" } }
+          ]
+        },
+        "LifecycleConfiguration": {
+          "Rules": [
+            {
+              "Id": "half-finished-uploads",
+              "Status": "Enabled",
+              "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+            }
+          ]
+        }
+      }
+    },
+    "SecurityRecords": {
+      "Type": "AWS::S3::Bucket",
+      "Condition": "InMumbai",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": {
+        "ObjectLockEnabled": true,
+        "ObjectLockConfiguration": {
+          "ObjectLockEnabled": "Enabled",
+          "Rule": {
+            "DefaultRetention": { "Mode": "COMPLIANCE", "Days": { "Ref": "SecurityRecordDays" } }
+          }
+        },
+        "VersioningConfiguration": { "Status": "Enabled" },
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "BlockPublicPolicy": true,
+          "IgnorePublicAcls": true,
+          "RestrictPublicBuckets": true
+        },
+        "OwnershipControls": { "Rules": [{ "ObjectOwnership": "BucketOwnerEnforced" }] },
+        "BucketEncryption": {
+          "ServerSideEncryptionConfiguration": [
+            { "ServerSideEncryptionByDefault": { "SSEAlgorithm": "AES256" } }
+          ]
+        },
+        "LifecycleConfiguration": {
+          "Rules": [
+            {
+              "Id": "half-finished-uploads",
+              "Status": "Enabled",
+              "AbortIncompleteMultipartUpload": { "DaysAfterInitiation": 1 }
+            }
+          ]
+        }
+      }
+    },
+    "BackupsOnlyEncrypted": {
+      "Type": "AWS::S3::BucketPolicy",
+      "Condition": "InMumbai",
+      "Properties": {
+        "Bucket": { "Ref": "Backups" },
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "OnlyEncrypted",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:*",
+              "Resource": [{ "Fn::GetAtt": ["Backups", "Arn"] }, { "Fn::Sub": "${Backups.Arn}/*" }],
+              "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+            }
+          ]
+        }
+      }
+    },
+    "WhoMayWriteSecurityRecords": {
+      "Type": "AWS::S3::BucketPolicy",
+      "Condition": "InMumbai",
+      "Properties": {
+        "Bucket": { "Ref": "SecurityRecords" },
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "AmazonsOwnRecordLooks",
+              "Effect": "Allow",
+              "Principal": { "Service": "cloudtrail.amazonaws.com" },
+              "Action": "s3:GetBucketAcl",
+              "Resource": { "Fn::GetAtt": ["SecurityRecords", "Arn"] },
+              "Condition": {
+                "StringEquals": { "aws:SourceAccount": { "Ref": "AWS::AccountId" } }
+              }
+            },
+            {
+              "Sid": "AmazonsOwnRecordWrites",
+              "Effect": "Allow",
+              "Principal": { "Service": "cloudtrail.amazonaws.com" },
+              "Action": "s3:PutObject",
+              "Resource": {
+                "Fn::Sub": "${SecurityRecords.Arn}/who-read/AWSLogs/${AWS::AccountId}/*"
+              },
+              "Condition": {
+                "StringEquals": {
+                  "aws:SourceAccount": { "Ref": "AWS::AccountId" },
+                  "s3:x-amz-acl": "bucket-owner-full-control"
+                }
+              }
+            },
+            {
+              "Sid": "OnlyEncrypted",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:*",
+              "Resource": [
+                { "Fn::GetAtt": ["SecurityRecords", "Arn"] },
+                { "Fn::Sub": "${SecurityRecords.Arn}/*" }
+              ],
+              "Condition": { "Bool": { "aws:SecureTransport": "false" } }
+            }
+          ]
+        }
+      }
+    },
+    "WhoReadABackup": {
+      "Type": "AWS::CloudTrail::Trail",
+      "Condition": "InMumbai",
+      "DependsOn": "WhoMayWriteSecurityRecords",
+      "Properties": {
+        "TrailName": "food-who-read-a-backup",
+        "IsLogging": true,
+        "IsMultiRegionTrail": false,
+        "IncludeGlobalServiceEvents": true,
+        "EnableLogFileValidation": true,
+        "S3BucketName": { "Ref": "SecurityRecords" },
+        "S3KeyPrefix": "who-read",
+        "AdvancedEventSelectors": [
+          {
+            "Name": "Reads of the backup storage",
+            "FieldSelectors": [
+              { "Field": "eventCategory", "Equals": ["Data"] },
+              { "Field": "resources.type", "Equals": ["AWS::S3::Object"] },
+              { "Field": "readOnly", "Equals": ["true"] },
+              {
+                "Field": "resources.ARN",
+                "StartsWith": [{ "Fn::Sub": "${Backups.Arn}/" }]
+              }
+            ]
+          },
+          {
+            "Name": "Changes to the account, which also announce the role builder",
+            "FieldSelectors": [{ "Field": "eventCategory", "Equals": ["Management"] }]
+          }
+        ]
+      }
+    },
+
+    "ComputerAdds": {
+      "Type": "AWS::IAM::User",
+      "Condition": "InMumbai",
+      "Properties": {
+        "UserName": "food-computer-adds",
+        "Policies": [
+          {
+            "PolicyName": "add-only",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "AddAndNothingElse",
+                  "Effect": "Allow",
+                  "Action": "s3:PutObject",
+                  "Resource": [
+                    { "Fn::Sub": "${Backups.Arn}/*" },
+                    { "Fn::Sub": "${SecurityRecords.Arn}/sign-ins/*" },
+                    { "Fn::Sub": "${SecurityRecords.Arn}/visits/*" }
+                  ]
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "ComputerWarns": {
+      "Type": "AWS::IAM::User",
+      "Condition": "InMumbai",
+      "Properties": {
+        "UserName": "food-computer-warns",
+        "Policies": [
+          {
+            "PolicyName": "warn-only",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "WarnAndNothingElse",
+                  "Effect": "Allow",
+                  "Action": "sns:Publish",
+                  "Resource": { "Ref": "Warnings" }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+
+    "CleaningRights": {
+      "Type": "AWS::IAM::Role",
+      "Condition": "InMumbai",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": { "Service": "lambda.amazonaws.com" },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "cleaning",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "SeeNamesAndDates",
+                  "Effect": "Allow",
+                  "Action": "s3:ListBucketVersions",
+                  "Resource": [
+                    { "Fn::GetAtt": ["Backups", "Arn"] },
+                    { "Fn::GetAtt": ["SecurityRecords", "Arn"] }
+                  ]
+                },
+                {
+                  "Sid": "DeleteWhatTheLockAllows",
+                  "Effect": "Allow",
+                  "Action": "s3:DeleteObjectVersion",
+                  "Resource": [
+                    { "Fn::Sub": "${Backups.Arn}/*" },
+                    { "Fn::Sub": "${SecurityRecords.Arn}/*" }
+                  ]
+                },
+                {
+                  "Sid": "OwnRecords",
+                  "Effect": "Allow",
+                  "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+                  "Resource": { "Fn::GetAtt": ["CleaningRecords", "Arn"] }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "CleaningRecords": {
+      "Type": "AWS::Logs::LogGroup",
+      "Condition": "InMumbai",
+      "Properties": { "LogGroupName": "/aws/lambda/food-cleaning", "RetentionInDays": 30 }
+    },
+    "Cleaning": {
+      "Type": "AWS::Lambda::Function",
+      "Condition": "InMumbai",
+      "DependsOn": "CleaningRecords",
+      "Properties": {
+        "FunctionName": "food-cleaning",
+        "Description": "Deletes copies whose time is over, every hour",
+        "Runtime": "nodejs24.x",
+        "Architectures": ["arm64"],
+        "Handler": "cleaning.handler",
+        "Code": "../dist/small-programs",
+        "MemorySize": 256,
+        "Timeout": 600,
+        "Role": { "Fn::GetAtt": ["CleaningRights", "Arn"] },
+        "Environment": {
+          "Variables": {
+            "BACKUPS": { "Fn::Sub": "https://${Backups.RegionalDomainName}" },
+            "BACKUP_DAYS": "8",
+            "RECORDS": { "Fn::Sub": "https://${SecurityRecords.RegionalDomainName}" },
+            "RECORD_DAYS": { "Ref": "SecurityRecordDays" }
+          }
+        }
+      }
+    },
+    "CleaningTimer": {
+      "Type": "AWS::Events::Rule",
+      "Condition": "InMumbai",
+      "Properties": {
+        "Description": "Every hour",
+        "ScheduleExpression": "rate(1 hour)",
+        "Targets": [{ "Id": "cleaning", "Arn": { "Fn::GetAtt": ["Cleaning", "Arn"] } }]
+      }
+    },
+    "TimerMayStartCleaning": {
+      "Type": "AWS::Lambda::Permission",
+      "Condition": "InMumbai",
+      "Properties": {
+        "FunctionName": { "Ref": "Cleaning" },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": { "Fn::GetAtt": ["CleaningTimer", "Arn"] }
+      }
+    },
+    "CleaningFails": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Condition": "InMumbai",
+      "Properties": {
+        "AlarmName": "food-cleaning-fails",
+        "AlarmDescription": "Old copies could not be deleted for 3 hours",
+        "Namespace": "AWS/Lambda",
+        "MetricName": "Errors",
+        "Dimensions": [{ "Name": "FunctionName", "Value": { "Ref": "Cleaning" } }],
+        "Statistic": "Sum",
+        "Period": 3600,
+        "EvaluationPeriods": 3,
+        "Threshold": 1,
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "TreatMissingData": "notBreaching",
+        "AlarmActions": [{ "Ref": "Warnings" }]
+      }
+    },
+
+    "DailyCheckRights": {
+      "Type": "AWS::IAM::Role",
+      "Condition": "InMumbai",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": { "Service": "lambda.amazonaws.com" },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "daily-check",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "SeeNamesSizesAndDates",
+                  "Effect": "Allow",
+                  "Action": "s3:ListBucketVersions",
+                  "Resource": [
+                    { "Fn::GetAtt": ["Backups", "Arn"] },
+                    { "Fn::GetAtt": ["SecurityRecords", "Arn"] }
+                  ]
+                },
+                {
+                  "Sid": "SeeLocksNeverContents",
+                  "Effect": "Allow",
+                  "Action": "s3:GetObjectRetention",
+                  "Resource": [
+                    { "Fn::Sub": "${Backups.Arn}/*" },
+                    { "Fn::Sub": "${SecurityRecords.Arn}/*" }
+                  ]
+                },
+                {
+                  "Sid": "WriteItsReport",
+                  "Effect": "Allow",
+                  "Action": "ssm:PutParameter",
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:ssm:ap-southeast-1:${AWS::AccountId}:parameter/food/backup-report"
+                  }
+                },
+                {
+                  "Sid": "OwnRecords",
+                  "Effect": "Allow",
+                  "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+                  "Resource": { "Fn::GetAtt": ["DailyCheckRecords", "Arn"] }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "DailyCheckRecords": {
+      "Type": "AWS::Logs::LogGroup",
+      "Condition": "InMumbai",
+      "Properties": { "LogGroupName": "/aws/lambda/food-daily-check", "RetentionInDays": 30 }
+    },
+    "DailyCheck": {
+      "Type": "AWS::Lambda::Function",
+      "Condition": "InMumbai",
+      "DependsOn": "DailyCheckRecords",
+      "Properties": {
+        "FunctionName": "food-daily-check",
+        "Description": "Looks at the backups from the other side: names, sizes and dates only",
+        "Runtime": "nodejs24.x",
+        "Architectures": ["arm64"],
+        "Handler": "daily-check.handler",
+        "Code": "../dist/small-programs",
+        "MemorySize": 256,
+        "Timeout": 300,
+        "Role": { "Fn::GetAtt": ["DailyCheckRights", "Arn"] },
+        "Environment": {
+          "Variables": {
+            "BACKUPS": { "Fn::Sub": "https://${Backups.RegionalDomainName}" },
+            "BACKUP_DAYS": "8",
+            "RECORDS": { "Fn::Sub": "https://${SecurityRecords.RegionalDomainName}" },
+            "RECORD_DAYS": { "Ref": "SecurityRecordDays" },
+            "MEMORY_REGION": "ap-southeast-1"
+          }
+        }
+      }
+    },
+    "DailyCheckTimer": {
+      "Type": "AWS::Events::Rule",
+      "Condition": "InMumbai",
+      "Properties": {
+        "Description": "6:30 am in India, which is 1:00 am UTC",
+        "ScheduleExpression": "cron(0 1 * * ? *)",
+        "Targets": [{ "Id": "daily-check", "Arn": { "Fn::GetAtt": ["DailyCheck", "Arn"] } }]
+      }
+    },
+    "TimerMayStartDailyCheck": {
+      "Type": "AWS::Lambda::Permission",
+      "Condition": "InMumbai",
+      "Properties": {
+        "FunctionName": { "Ref": "DailyCheck" },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": { "Fn::GetAtt": ["DailyCheckTimer", "Arn"] }
+      }
+    },
+
+    "Zone": {
+      "Type": "AWS::Route53::HostedZone",
+      "Condition": "InMumbai",
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain",
+      "Properties": { "Name": { "Ref": "WebAddress" } }
+    },
+    "LiveAddress": {
+      "Type": "AWS::Route53::RecordSet",
+      "Condition": "InMumbai",
+      "Properties": {
+        "HostedZoneId": { "Ref": "Zone" },
+        "Name": { "Ref": "WebAddress" },
+        "Type": "A",
+        "TTL": "60",
+        "ResourceRecords": [{ "Ref": "ComputerAddress" }]
+      }
+    },
+    "StagingAddress": {
+      "Type": "AWS::Route53::RecordSet",
+      "Condition": "InMumbai",
+      "Properties": {
+        "HostedZoneId": { "Ref": "Zone" },
+        "Name": { "Fn::Sub": "staging.${WebAddress}" },
+        "Type": "A",
+        "TTL": "60",
+        "ResourceRecords": [{ "Ref": "ComputerAddress" }]
+      }
+    },
+    "PracticeRecord": {
+      "Type": "AWS::Route53::RecordSet",
+      "Condition": "HasPractice",
+      "Properties": {
+        "HostedZoneId": { "Ref": "Zone" },
+        "Name": { "Fn::Sub": "practice.${WebAddress}" },
+        "Type": "A",
+        "TTL": "60",
+        "ResourceRecords": [{ "Ref": "PracticeAddress" }]
+      }
+    },
+    "WhoMayIssueCertificates": {
+      "Type": "AWS::Route53::RecordSet",
+      "Condition": "InMumbai",
+      "Properties": {
+        "HostedZoneId": { "Ref": "Zone" },
+        "Name": { "Ref": "WebAddress" },
+        "Type": "CAA",
+        "TTL": "3600",
+        "ResourceRecords": ["0 issue \"letsencrypt.org\"", "0 issuewild \";\""]
+      }
+    },
+
+    "Holders": {
+      "Type": "AWS::IAM::Group",
+      "Condition": "InMumbai",
+      "Properties": { "GroupName": "food-holders" }
+    },
+    "WhatHoldersMayDo": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Condition": "InMumbai",
+      "Properties": {
+        "Description": "Read backups, keep a copy longer, change the web address and the minute check's opening hours. Only with a second proof",
+        "Groups": [{ "Ref": "Holders" }],
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "FindBackups",
+              "Effect": "Allow",
+              "Action": ["s3:ListBucket", "s3:ListBucketVersions"],
+              "Resource": [
+                { "Fn::GetAtt": ["Backups", "Arn"] },
+                { "Fn::GetAtt": ["SecurityRecords", "Arn"] }
+              ],
+              "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
+            },
+            {
+              "Sid": "ReadBackupsAndKeepThemLonger",
+              "Effect": "Allow",
+              "Action": [
+                "s3:GetObject",
+                "s3:GetObjectVersion",
+                "s3:GetObjectRetention",
+                "s3:PutObjectRetention"
+              ],
+              "Resource": [
+                { "Fn::Sub": "${Backups.Arn}/*" },
+                { "Fn::Sub": "${SecurityRecords.Arn}/*" }
+              ],
+              "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
+            },
+            {
+              "Sid": "ChangeTheWebAddress",
+              "Effect": "Allow",
+              "Action": ["route53:ChangeResourceRecordSets", "route53:ListResourceRecordSets"],
+              "Resource": { "Fn::Sub": "arn:${AWS::Partition}:route53:::hostedzone/${Zone}" },
+              "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
+            },
+            {
+              "Sid": "SetTheOpeningHoursOnly",
+              "Effect": "Allow",
+              "Action": ["ssm:GetParameter", "ssm:PutParameter"],
+              "Resource": {
+                "Fn::Sub": "arn:${AWS::Partition}:ssm:ap-southeast-1:${AWS::AccountId}:parameter/food/opening-hours"
+              },
+              "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
+            },
+            {
+              "Sid": "BecomeTheBuilder",
+              "Effect": "Allow",
+              "Action": "sts:AssumeRole",
+              "Resource": { "Fn::GetAtt": ["Builder", "Arn"] },
+              "Condition": { "Bool": { "aws:MultiFactorAuthPresent": "true" } }
+            },
+            {
+              "Sid": "OwnSecondProof",
+              "Effect": "Allow",
+              "Action": [
+                "iam:ChangePassword",
+                "iam:CreateVirtualMFADevice",
+                "iam:EnableMFADevice",
+                "iam:ListMFADevices",
+                "iam:ResyncMFADevice",
+                "iam:GetUser"
+              ],
+              "Resource": [
+                { "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:user/${!aws:username}" },
+                { "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:mfa/${!aws:username}*" }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Builder": {
+      "Type": "AWS::IAM::Role",
+      "Condition": "InMumbai",
+      "Metadata": {
+        "WhySoWide": "Runs this template, so it may change everything in it. It lasts 1 hour, asks for a fresh second proof, and every use is announced by email. The locks on backups hold for it too"
+      },
+      "Properties": {
+        "RoleName": "food-builder",
+        "MaxSessionDuration": 3600,
+        "ManagedPolicyArns": [
+          { "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/AdministratorAccess" }
+        ],
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": { "Fn::Sub": "arn:${AWS::Partition}:iam::${AWS::AccountId}:root" }
+              },
+              "Action": "sts:AssumeRole",
+              "Condition": {
+                "Bool": { "aws:MultiFactorAuthPresent": "true" },
+                "NumericLessThan": { "aws:MultiFactorAuthAge": "300" }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "BuilderIsUsed": {
+      "Type": "AWS::Events::Rule",
+      "Condition": "InMumbai",
+      "DependsOn": "WhoReadABackup",
+      "Properties": {
+        "Description": "Says by email whenever someone becomes the builder",
+        "EventPattern": {
+          "source": ["aws.sts"],
+          "detail-type": ["AWS API Call via CloudTrail"],
+          "detail": {
+            "eventName": ["AssumeRole"],
+            "requestParameters": { "roleArn": [{ "Fn::GetAtt": ["Builder", "Arn"] }] }
+          }
+        },
+        "Targets": [
+          {
+            "Id": "warnings",
+            "Arn": { "Ref": "Warnings" },
+            "InputTransformer": {
+              "InputPathsMap": { "when": "$.time" },
+              "InputTemplate": "\"Account 2: someone used the role builder at <when>. If it was none of the holders, see docs/repair.md\""
+            }
+          }
+        ]
+      }
+    },
+
+    "Cost": {
+      "Type": "AWS::Budgets::Budget",
+      "Condition": "InMumbai",
+      "Properties": {
+        "Budget": {
+          "BudgetName": "food-app-account-2",
+          "BudgetType": "COST",
+          "TimeUnit": "MONTHLY",
+          "BudgetLimit": { "Amount": 1.2, "Unit": "USD" },
+          "CostTypes": { "IncludeTax": false, "IncludeCredit": false, "IncludeRefund": false }
+        },
+        "NotificationsWithSubscribers": [
+          {
+            "Notification": {
+              "NotificationType": "FORECASTED",
+              "ComparisonOperator": "GREATER_THAN",
+              "Threshold": 100,
+              "ThresholdType": "PERCENTAGE"
+            },
+            "Subscribers": [
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "ProductOwnerEmail" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer1Email" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer2Email" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer3Email" } }
+            ]
+          },
+          {
+            "Notification": {
+              "NotificationType": "ACTUAL",
+              "ComparisonOperator": "GREATER_THAN",
+              "Threshold": 100,
+              "ThresholdType": "PERCENTAGE"
+            },
+            "Subscribers": [
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "ProductOwnerEmail" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer1Email" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer2Email" } },
+              { "SubscriptionType": "EMAIL", "Address": { "Ref": "Developer3Email" } }
+            ]
+          }
+        ]
+      }
+    },
+    "MostCost": {
+      "Type": "AWS::Budgets::Budget",
+      "Condition": "InMumbai",
+      "Properties": {
+        "Budget": {
+          "BudgetName": "food-app-account-2-most",
+          "BudgetType": "COST",
+          "TimeUnit": "MONTHLY",
+          "BudgetLimit": { "Amount": 5, "Unit": "USD" },
+          "CostTypes": { "IncludeTax": false, "IncludeCredit": false, "IncludeRefund": false }
+        }
+      }
+    },
+    "NoMoreAdding": {
+      "Type": "AWS::IAM::ManagedPolicy",
+      "Condition": "InMumbai",
+      "Properties": {
+        "Description": "Amazon attaches this to the computer's key when the cost heads above 5 dollars",
+        "PolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            { "Sid": "AddNothing", "Effect": "Deny", "Action": "s3:PutObject", "Resource": "*" }
+          ]
+        }
+      }
+    },
+    "CostLimitRights": {
+      "Type": "AWS::IAM::Role",
+      "Condition": "InMumbai",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": { "Service": "budgets.amazonaws.com" },
+              "Action": "sts:AssumeRole",
+              "Condition": {
+                "StringEquals": { "aws:SourceAccount": { "Ref": "AWS::AccountId" } }
+              }
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "take-the-right-away",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "ThisPolicyOnThisUserOnly",
+                  "Effect": "Allow",
+                  "Action": ["iam:AttachUserPolicy", "iam:DetachUserPolicy"],
+                  "Resource": { "Fn::GetAtt": ["ComputerAdds", "Arn"] },
+                  "Condition": { "ArnEquals": { "iam:PolicyARN": { "Ref": "NoMoreAdding" } } }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "CostLimit": {
+      "Type": "AWS::Budgets::BudgetsAction",
+      "Condition": "InMumbai",
+      "Properties": {
+        "BudgetName": { "Ref": "MostCost" },
+        "NotificationType": "FORECASTED",
+        "ActionThreshold": { "Type": "PERCENTAGE", "Value": 100 },
+        "ActionType": "APPLY_IAM_POLICY",
+        "ApprovalModel": "AUTOMATIC",
+        "ExecutionRoleArn": { "Fn::GetAtt": ["CostLimitRights", "Arn"] },
+        "Definition": {
+          "IamActionDefinition": {
+            "PolicyArn": { "Ref": "NoMoreAdding" },
+            "Users": [{ "Ref": "ComputerAdds" }]
+          }
+        },
+        "Subscribers": [
+          { "Type": "EMAIL", "Address": { "Ref": "ProductOwnerEmail" } },
+          { "Type": "EMAIL", "Address": { "Ref": "Developer1Email" } },
+          { "Type": "EMAIL", "Address": { "Ref": "Developer2Email" } },
+          { "Type": "EMAIL", "Address": { "Ref": "Developer3Email" } }
+        ]
+      }
+    },
+
+    "MinuteCheckMemory": {
+      "Type": "AWS::SSM::Parameter",
+      "Condition": "InSingapore",
+      "Properties": {
+        "Name": "/food/minute-check",
+        "Type": "String",
+        "Value": "{}",
+        "Description": "What the minute check remembers"
+      }
+    },
+    "OpeningHours": {
+      "Type": "AWS::SSM::Parameter",
+      "Condition": "InSingapore",
+      "Properties": {
+        "Name": "/food/opening-hours",
+        "Type": "String",
+        "Value": "Not set yet. Until then, alerts ring at any time",
+        "Description": "The same hours as in /etc/food/opening-hours.json on the computer. Holders set them by hand until U3"
+      }
+    },
+    "MinuteCheckRights": {
+      "Type": "AWS::IAM::Role",
+      "Condition": "InSingapore",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": { "Service": "lambda.amazonaws.com" },
+              "Action": "sts:AssumeRole"
+            }
+          ]
+        },
+        "Policies": [
+          {
+            "PolicyName": "minute-check",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Sid": "ReadItsMemory",
+                  "Effect": "Allow",
+                  "Action": "ssm:GetParameters",
+                  "Resource": [
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/food/minute-check"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/food/backup-report"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/food/opening-hours"
+                    },
+                    {
+                      "Fn::Sub": "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/food/pagerduty-key"
+                    }
+                  ]
+                },
+                {
+                  "Sid": "WriteItsMemory",
+                  "Effect": "Allow",
+                  "Action": "ssm:PutParameter",
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/food/minute-check"
+                  }
+                },
+                {
+                  "Sid": "SayFinished",
+                  "Effect": "Allow",
+                  "Action": "cloudwatch:PutMetricData",
+                  "Resource": "*",
+                  "Condition": { "StringEquals": { "cloudwatch:namespace": "FoodApp" } }
+                },
+                {
+                  "Sid": "Warn",
+                  "Effect": "Allow",
+                  "Action": "sns:Publish",
+                  "Resource": { "Ref": "Warnings" }
+                },
+                {
+                  "Sid": "OwnRecords",
+                  "Effect": "Allow",
+                  "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+                  "Resource": { "Fn::GetAtt": ["MinuteCheckRecords", "Arn"] }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "MinuteCheckRecords": {
+      "Type": "AWS::Logs::LogGroup",
+      "Condition": "InSingapore",
+      "Properties": { "LogGroupName": "/aws/lambda/food-minute-check", "RetentionInDays": 30 }
+    },
+    "MinuteCheck": {
+      "Type": "AWS::Lambda::Function",
+      "Condition": "InSingapore",
+      "DependsOn": "MinuteCheckRecords",
+      "Properties": {
+        "FunctionName": "food-minute-check",
+        "Description": "Asks every minute whether a customer could order",
+        "Runtime": "nodejs24.x",
+        "Architectures": ["arm64"],
+        "Handler": "minute-check.handler",
+        "Code": "../dist/small-programs",
+        "MemorySize": 128,
+        "Timeout": 50,
+        "Role": { "Fn::GetAtt": ["MinuteCheckRights", "Arn"] },
+        "Environment": {
+          "Variables": {
+            "APP_ADDRESS": { "Fn::Sub": "https://${WebAddress}" },
+            "WARNINGS": { "Ref": "Warnings" },
+            "REPAIR_STEPS": { "Ref": "RepairSteps" }
+          }
+        }
+      }
+    },
+    "MinuteCheckOnce": {
+      "Type": "AWS::Lambda::EventInvokeConfig",
+      "Condition": "InSingapore",
+      "Properties": {
+        "FunctionName": { "Ref": "MinuteCheck" },
+        "Qualifier": "$LATEST",
+        "MaximumRetryAttempts": 0,
+        "MaximumEventAgeInSeconds": 60
+      }
+    },
+    "MinuteCheckTimer": {
+      "Type": "AWS::Events::Rule",
+      "Condition": "InSingapore",
+      "Properties": {
+        "Description": "Every minute",
+        "ScheduleExpression": "rate(1 minute)",
+        "Targets": [{ "Id": "minute-check", "Arn": { "Fn::GetAtt": ["MinuteCheck", "Arn"] } }]
+      }
+    },
+    "TimerMayStartMinuteCheck": {
+      "Type": "AWS::Lambda::Permission",
+      "Condition": "InSingapore",
+      "Properties": {
+        "FunctionName": { "Ref": "MinuteCheck" },
+        "Action": "lambda:InvokeFunction",
+        "Principal": "events.amazonaws.com",
+        "SourceArn": { "Fn::GetAtt": ["MinuteCheckTimer", "Arn"] }
+      }
+    },
+    "MinuteCheckIsSilent": {
+      "Type": "AWS::CloudWatch::Alarm",
+      "Condition": "InSingapore",
+      "Properties": {
+        "AlarmName": "food-minute-check-is-silent",
+        "AlarmDescription": "The minute check has not finished for 10 minutes. Nobody is watching the app",
+        "Namespace": "FoodApp",
+        "MetricName": "MinuteCheckFinished",
+        "Statistic": "Sum",
+        "Period": 60,
+        "EvaluationPeriods": 10,
+        "DatapointsToAlarm": 10,
+        "Threshold": 1,
+        "ComparisonOperator": "LessThanThreshold",
+        "TreatMissingData": "breaching",
+        "AlarmActions": [{ "Ref": "Alarms" }],
+        "OKActions": [{ "Ref": "Alarms" }]
+      }
+    }
+  },
+  "Outputs": {
+    "BackupStorage": {
+      "Condition": "InMumbai",
+      "Description": "Goes into /etc/food/backups/settings.json on the computer",
+      "Value": { "Fn::Sub": "https://${Backups.RegionalDomainName}" }
+    },
+    "SecurityRecordStorage": {
+      "Condition": "InMumbai",
+      "Description": "Goes into /etc/food/backups/settings.json on the computer",
+      "Value": { "Fn::Sub": "https://${SecurityRecords.RegionalDomainName}" }
+    },
+    "WarningList": {
+      "Condition": "InMumbai",
+      "Description": "Goes into the live app's secrets on the computer",
+      "Value": { "Ref": "Warnings" }
+    },
+    "LinesForTheRestaurantsProvider": {
+      "Condition": "InMumbai",
+      "Description": "The four NS lines that hand this part of the address over",
+      "Value": { "Fn::Join": [", ", { "Fn::GetAtt": ["Zone", "NameServers"] }] }
+    }
+  }
+}
